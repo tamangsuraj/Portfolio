@@ -133,7 +133,7 @@ export function Component() {
             index="02"
             channel="proof"
             title="Reporting currently in daily use."
-            lede="These are real systems from my roles at MAW Vriddhi and Wimslab — not demonstrations."
+            lede="These are real systems from my roles at MV Dugar and Wimslab — not demonstrations."
           />
           <CaseStudyGrid studies={dataCaseStudies} />
         </div>

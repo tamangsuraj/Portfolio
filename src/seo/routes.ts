@@ -93,7 +93,7 @@ export const ROUTES: RouteMeta[] = [
     path: "/about/",
     title: "About Suraj Tamang — MIS & BI Analyst in Kathmandu, Nepal",
     description:
-      "Who I am, how I work, and what I've shipped: BSc (Hons) Computing, MIS at MAW Vriddhi, Power BI and Tableau reporting, and websites for Nepali small businesses.",
+      "Who I am, how I work, and what I've shipped: BSc (Hons) Computing, Senior Data Analyst at MV Dugar, Power BI and Tableau reporting, and websites for Nepali small businesses.",
     h1: "About Suraj Tamang",
     navLabel: "About",
     group: "primary",

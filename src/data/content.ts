@@ -116,8 +116,8 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    role: "Management Information System (MIS)",
-    company: "MAW Vriddhi",
+    role: "Senior Data Analyst",
+    company: "MV Dugar",
     period: "2026 – Present",
     status: "running",
     points: [
@@ -678,7 +678,7 @@ export const homeFaqs = [
   {
     question: "Are the restaurant sites in your portfolio real clients?",
     answer:
-      "No — Himalaya & Ember, Solera, Marhaba & Marble, Azure Cove and Sherpa Reserve are self-initiated concept builds for fictional businesses. They exist to demonstrate the patterns I build with: menu structures, booking flows, room listings and product catalogues. The dashboard and reporting work is real, from my roles at MAW Vriddhi and Wimslab.",
+      "No — Himalaya & Ember, Solera, Marhaba & Marble, Azure Cove and Sherpa Reserve are self-initiated concept builds for fictional businesses. They exist to demonstrate the patterns I build with: menu structures, booking flows, room listings and product catalogues. The dashboard and reporting work is real, from my roles at MV Dugar and Wimslab.",
   },
   {
     question: "Can you help with an existing website or dashboard?",

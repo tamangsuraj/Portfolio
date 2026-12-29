@@ -30,7 +30,7 @@ Profile setup.
 
 ## Experience
 
-- MIS, MAW Vriddhi (2026–present) — built the company's full-stack sales
+- Senior Data Analyst, MV Dugar (2026–present) — built the company's full-stack sales
   intelligence platform with role-based access; automated the daily 10 AM
   executive report; owns MIS for the Nammi Box, Nammi Vigo and SERES EV lines.
 - MIS Officer, Wimslab (2024–2026) — Power BI and Tableau dashboards, campaign

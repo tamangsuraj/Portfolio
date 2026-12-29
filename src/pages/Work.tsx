@@ -59,7 +59,7 @@ export function Component() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-dim md:text-base">
                 The data and reporting projects below are real systems built in my roles at{" "}
-                <strong className="text-ink">MAW Vriddhi</strong> and{" "}
+                <strong className="text-ink">MV Dugar</strong> and{" "}
                 <strong className="text-ink">Wimslab</strong>, in use by those businesses.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-dim md:text-base">
