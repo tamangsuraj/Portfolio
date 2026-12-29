@@ -50,8 +50,8 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    role: "Management Information System (MIS)",
-    company: "MAW Vriddhi",
+    role: "Senior Data Analyst",
+    company: "MV Dugar",
     period: "2026 – Present",
     status: "running",
     points: [
