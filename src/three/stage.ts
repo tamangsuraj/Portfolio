@@ -17,11 +17,14 @@ export function makeRenderer(canvas: HTMLCanvasElement, opts: { alpha?: boolean;
   return r;
 }
 
-export function light(scene: THREE.Scene, renderer: THREE.WebGLRenderer, span: number, mapSize: number) {
-  const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+export function light(scene: THREE.Scene, renderer: THREE.WebGLRenderer, span: number, mapSize: number, env?: THREE.Texture) {
+  if (env) scene.environment = env;
+  else {
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    pm.dispose();
+  }
   scene.environmentIntensity = 0.42;
-  pm.dispose();
   scene.add(new THREE.HemisphereLight("#dcecff", "#6f8f7a", 0.9));
   const sun = new THREE.DirectionalLight("#fff0d2", 2.5);
   sun.position.set(-9, 14, 10);

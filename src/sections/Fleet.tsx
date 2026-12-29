@@ -13,6 +13,16 @@ const FLEET: { id: MachineId; brand: string; kind: string }[] = [
   { id: "tyre", brand: "BKT Tyres", kind: "Off-highway tyres" },
 ];
 
+function Arrow({ label, flip = false, onClick }: { label: string; flip?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className="btn btn-ghost shrink-0 !px-5" aria-label={label} onClick={onClick}>
+      <svg viewBox="0 0 28 20" width="28" height="20" aria-hidden className={flip ? "-scale-x-100" : undefined}>
+        <path d="M2 10h22M16 2.500 24 10l-8 7.500" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+      </svg>
+    </button>
+  );
+}
+
 export function Fleet() {
   const { webgl } = useCapabilities();
   const [active, setActive] = useState<MachineId>("tractor");
@@ -66,10 +76,14 @@ export function Fleet() {
     };
   }, [webgl]);
 
-  const pick = (id: MachineId) => {
+  const pick = (id: MachineId, dir: 1 | -1 = 1) => {
     setActive(id);
     activeRef.current = id;
-    table.current?.show(id);
+    table.current?.show(id, dir);
+  };
+  const step = (dir: 1 | -1) => {
+    const i = FLEET.findIndex((f) => f.id === activeRef.current);
+    pick(FLEET[(i + dir + FLEET.length) % FLEET.length].id, dir);
   };
   const release = () => {
     lastX.current = null;
@@ -103,6 +117,7 @@ export function Fleet() {
           </div>
           <p className="mt-4 font-medium">Kaifeng is the seventh.</p>
         </div>
+        <div>
         <div className="relative aspect-square w-full touch-pan-y select-none lg:aspect-[1/0.92]">
           {!ready && (
             <Still
@@ -127,7 +142,15 @@ export function Fleet() {
             onPointerUp={release}
             onPointerCancel={release}
           />
-          {ready && <p className="pointer-events-none absolute inset-x-0 bottom-0 text-center font-medium">Drag to turn it</p>}
+        </div>
+        <div className="mx-auto mt-2 flex max-w-[34rem] items-center justify-between gap-4">
+          <Arrow label="Previous machine" flip onClick={() => step(-1)} />
+          <p className="text-center" aria-live="polite">
+            <span className="t-3 block">{current.brand}</span>
+            <span className="font-medium">{ready ? "Drag to turn it" : current.kind}</span>
+          </p>
+          <Arrow label="Next machine" onClick={() => step(1)} />
+        </div>
         </div>
       </div>
     </section>

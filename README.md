@@ -16,6 +16,9 @@ from the Tarai to the Himalaya, driven by scroll.
     src/three/machines.ts    every 3D model, built in code
     src/three/road.ts        the home page world
     src/three/turntable.ts   the brand turntable
+    src/three/exhibits.ts    the four playable project scenes
+    src/three/logos.ts       employer signs, traced by scripts/trace-logos.py
+    src/three/suraj.ts       the cartoon portrait
     src/sections/            home page sections
 
 ## Common edits

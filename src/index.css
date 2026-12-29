@@ -447,38 +447,96 @@ main:focus-visible {
   box-shadow: 0 0 0 2px var(--marigold);
 }
 
-/* ---------- project quilt ---------- */
-.quilt {
-  display: grid;
-}
-.patch {
+/* ---------- project exhibits ---------- */
+.exhibit {
   position: relative;
-  display: grid;
-  align-content: space-between;
-  gap: 2rem;
-  padding: clamp(2rem, 4vw, 4rem) var(--gut);
   overflow: hidden;
+  transition: background-color 0.7s, color 0.7s;
 }
-.patch img {
-  width: 100%;
-  height: clamp(220px, 30vw, 440px);
-  object-fit: contain;
-  transition: transform 0.6s var(--ease);
+.exhibit-grid {
+  display: grid;
+  padding-block: 1.5rem 3.5rem;
 }
-.patch:hover img {
-  transform: scale(1.05) rotate(-1.5deg);
+.exhibit-view {
+  position: relative;
+  height: min(88vw, 50svh);
+  margin-inline: calc(var(--gut) * -1);
 }
-@media (min-width: 900px) {
-  .quilt {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+.exhibit-tip {
+  position: absolute;
+  z-index: 2;
+  padding: 0.35rem 0.8rem 0.2rem;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--snow);
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 18px));
+}
+.exhibit-copy {
+  position: relative;
+  max-width: 36rem;
+}
+.play {
+  margin-top: 1.75rem;
+  padding: 1.3rem 1.4rem 1.2rem;
+  border-radius: 14px;
+  background: var(--snow);
+  color: var(--ink);
+}
+.play :focus-visible {
+  outline-color: var(--ink);
+}
+.play-title {
+  font-weight: 700;
+  font-stretch: 112%;
+}
+.play-note {
+  min-height: 3em;
+  margin-top: 0.8rem;
+  line-height: 1.4;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.choice {
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem 0.2rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-weight: 650;
+  line-height: 1.1;
+  transition: background-color 0.2s, color 0.2s;
+}
+.choice:hover {
+  background: var(--mist);
+}
+.choice[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--snow);
+}
+@media (min-width: 1000px) {
+  .exhibit-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 3.5rem);
+    min-height: min(56rem, 100svh);
+    padding-block: 3rem;
   }
-  .patch:nth-child(4n + 1),
-  .patch:nth-child(4n + 4) {
-    grid-column: span 7;
+  .exhibit-view {
+    height: min(50rem, 88svh);
+    margin-right: 0;
   }
-  .patch:nth-child(4n + 2),
-  .patch:nth-child(4n + 3) {
-    grid-column: span 5;
+  .exhibit-flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+  .exhibit-flip .exhibit-view {
+    order: 2;
+    margin: 0 calc(var(--gut) * -1) 0 0;
   }
 }
 .concept-row {
@@ -494,17 +552,59 @@ main:focus-visible {
 }
 
 .portrait {
+  position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: 14px;
-  background: var(--sky);
+  background: var(--marigold);
 }
-.portrait img {
+.portrait > * {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.72);
-  transform-origin: 47% 58%;
+}
+
+/* ---------- two exercises side by side ---------- */
+.half {
+  overflow: clip;
+  padding: clamp(3rem, 4vw, 4.5rem) var(--gut);
+}
+.half > div {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+.rows button {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 3.2rem;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.9rem 0.35rem;
+  border-radius: 8px;
+  background: var(--snow);
+  text-align: left;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.3s var(--ease), opacity 0.3s;
+}
+.rows button:hover {
+  transform: translateX(6px);
+}
+.rows button[data-state="fixed"] {
+  background: var(--green);
+  color: var(--snow);
+}
+.rows button[data-state="gone"] {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+.rows button[data-state="fine"] {
+  animation: shake 0.35s;
+}
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
 }
 
 details.qa > summary {

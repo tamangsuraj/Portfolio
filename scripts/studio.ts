@@ -52,3 +52,19 @@ Object.assign(window, {
     return u;
   },
 });
+
+import { Me } from "../src/three/exhibits";
+Object.assign(window, {
+  portrait(w: number, h: number) {
+    const c = document.createElement("canvas");
+    const r = makeRenderer(c, { alpha: true, preserve: true });
+    r.setSize(w, h);
+    const me = new Me(r);
+    me.frame(w / h);
+    me.update(0.5, 0);
+    r.render(me.scene, me.cam);
+    const u = c.toDataURL("image/png");
+    r.dispose();
+    return u;
+  },
+});

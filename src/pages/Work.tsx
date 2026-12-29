@@ -1,9 +1,9 @@
 import { CtaBand } from "../components/CtaBand";
 import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
-import { caseStudies, dataCaseStudies } from "../data/content";
-import { CaseStudyGrid } from "../sections/CaseStudyGrid";
+import { caseStudies } from "../data/content";
 import { Concepts } from "../sections/Concepts";
+import { Projects } from "../sections/Projects";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
 import { collectionPageSchema, creativeWorkSchema } from "../seo/schema";
@@ -50,7 +50,7 @@ export function Component() {
         rider="tipper"
         lede="A sales platform and a daily report built on the job, a pet care app built at university, some research, and five websites for businesses I made up."
       />
-      <CaseStudyGrid studies={dataCaseStudies} detail />
+      <Projects detail />
       <Concepts detail />
       <RelatedLinks path={PATH} />
       <CtaBand

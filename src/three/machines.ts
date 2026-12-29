@@ -51,7 +51,7 @@ const lamp = () => mat("#fff3c4", 0.3, 0, 0.7);
 type V3 = [number, number, number];
 type Pt = [number, number];
 
-function add(parent: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, p: V3 = [0, 0, 0], r: V3 = [0, 0, 0]) {
+export function add(parent: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, p: V3 = [0, 0, 0], r: V3 = [0, 0, 0]) {
   const mesh = new THREE.Mesh(geo, m);
   mesh.position.set(...p);
   mesh.rotation.set(...r);
@@ -60,16 +60,16 @@ function add(parent: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Materia
 }
 const boxes = new Map<string, THREE.BufferGeometry>();
 /** Rounded box. Cached: treads, lugs and slats repeat the same few sizes. */
-function box(w: number, h: number, d: number, r = 0.04) {
+export function box(w: number, h: number, d: number, r = 0.04) {
   const key = `${w},${h},${d},${r}`;
   let g = boxes.get(key);
   if (!g) boxes.set(key, (g = new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01))));
   return g;
 }
-const cyl = (r: number, h: number, seg = 24, r2 = r) => new THREE.CylinderGeometry(r2, r, h, seg);
+export const cyl = (r: number, h: number, seg = 24, r2 = r) => new THREE.CylinderGeometry(r2, r, h, seg);
 
 /** Side profile (x,y) extruded across z, centred, with a soft bevel. */
-function slab(shape: THREE.Shape | Pt[], depth: number, bevel = 0.05) {
+export function slab(shape: THREE.Shape | Pt[], depth: number, bevel = 0.05) {
   const s = Array.isArray(shape) ? new THREE.Shape(shape.map(([x, y]) => new THREE.Vector2(x, y))) : shape;
   const g = new THREE.ExtrudeGeometry(s, {
     depth: depth - bevel * 2,
@@ -101,7 +101,7 @@ function archedBody(sill: number, rear: number, front: number, arches: { x: numb
 }
 
 /** Straight bar between two points in the xy plane (hydraulics, forks, struts). */
-function strut(parent: THREE.Object3D, a: V3, b: V3, r: number, m: THREE.Material) {
+export function strut(parent: THREE.Object3D, a: V3, b: V3, r: number, m: THREE.Material) {
   const A = new THREE.Vector3(...a);
   const B = new THREE.Vector3(...b);
   const d = B.clone().sub(A);
@@ -111,7 +111,7 @@ function strut(parent: THREE.Object3D, a: V3, b: V3, r: number, m: THREE.Materia
   parent.add(mesh);
 }
 
-function live(name: string, parent: THREE.Object3D, p: V3 = [0, 0, 0]) {
+export function live(name: string, parent: THREE.Object3D, p: V3 = [0, 0, 0]) {
   const g = new THREE.Group();
   g.name = name;
   g.userData.live = true;
@@ -525,13 +525,15 @@ export function tyre() {
   const rim = mat(PAINT.white, 0.35);
   add(w, new THREE.TorusGeometry(0.47, 0.035, 12, 48), rim, [0, 0, 0.25]);
   add(w, new THREE.TorusGeometry(0.47, 0.035, 12, 48), rim, [0, 0, -0.25]);
-  add(w, new THREE.CylinderGeometry(0.47, 0.47, 0.5, 40, 1, true), mat(PAINT.white, 0.5), [0, 0, 0], [Math.PI / 2, 0, 0]);
-  add(w, cyl(0.475, 0.06, 40), rim, [0, 0, 0.05], [Math.PI / 2, 0, 0]);
-  add(w, cyl(0.17, 0.2, 28), mat(PAINT.red), [0, 0, 0.08], [Math.PI / 2, 0, 0]);
+  // the barrel is seen from inside, so it needs both faces
+  const barrel = new THREE.MeshStandardMaterial({ color: PAINT.white, roughness: 0.5, side: THREE.DoubleSide });
+  add(w, new THREE.CylinderGeometry(0.49, 0.49, 0.54, 48, 1, true), barrel, [0, 0, 0], [Math.PI / 2, 0, 0]);
+  add(w, cyl(0.485, 0.06, 48), rim, [0, 0, 0], [Math.PI / 2, 0, 0]);
+  add(w, cyl(0.17, 0.3, 28), mat(PAINT.red), [0, 0, 0], [Math.PI / 2, 0, 0]);
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
-    add(w, cyl(0.03, 0.04, 6), steel(), [Math.cos(a) * 0.27, Math.sin(a) * 0.27, 0.1], [Math.PI / 2, 0, 0]);
-    add(w, cyl(0.055, 0.012, 20), dark(), [Math.cos(a + 0.39) * 0.375, Math.sin(a + 0.39) * 0.375, 0.085], [Math.PI / 2, 0, 0]);
+    add(w, cyl(0.03, 0.14, 6), steel(), [Math.cos(a) * 0.27, Math.sin(a) * 0.27, 0], [Math.PI / 2, 0, 0]);
+    add(w, cyl(0.055, 0.072, 20), dark(), [Math.cos(a + 0.39) * 0.375, Math.sin(a + 0.39) * 0.375, 0], [Math.PI / 2, 0, 0]);
   }
   return bake(g);
 }

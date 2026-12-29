@@ -4,12 +4,13 @@ import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
 import { ServiceCards } from "../components/ServiceCards";
 import { dataCaseStudies, dataServices } from "../data/content";
-import { CaseStudyGrid } from "../sections/CaseStudyGrid";
+import { Projects } from "../sections/Projects";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
 import { collectionPageSchema, faqSchema, serviceSchema } from "../seo/schema";
 
 const PATH = "/services/data/";
+const employed = dataCaseStudies.filter((c) => c.clientWork);
 
 const FAQS = [
   {
@@ -117,7 +118,7 @@ export function Component() {
         </div>
       </section>
 
-      <CaseStudyGrid studies={dataCaseStudies.filter((c) => c.clientWork)} />
+      <Projects studies={employed} />
 
       <Faq items={FAQS} heading="Questions about data work" />
       <RelatedLinks path={PATH} />

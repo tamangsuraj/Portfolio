@@ -26,7 +26,7 @@ export function Journey() {
     const boot = async () => {
       const [{ RoadWorld }] = await Promise.all([import("../three/road"), document.fonts.load("800 104px 'Anek Latin'")]);
       if (dead) return;
-      world = new RoadWorld(cv, window.innerWidth < 900);
+      world = new RoadWorld(cv, document.documentElement.clientWidth < 900);
       world.resize(cv.clientWidth, cv.clientHeight);
       await world.build(() => !dead);
       if (dead) return;

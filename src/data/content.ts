@@ -465,6 +465,8 @@ export interface CaseStudy {
   /** 3D still shown with the project (scripts/render-stills.mjs). */
   model?: "hatch" | "report" | "dog" | "queue";
   linkLabel?: string;
+  /** One or two sentences for the home page. */
+  short?: string;
   href?: string;
 }
 
@@ -487,16 +489,17 @@ export const caseStudies: CaseStudy[] = [
       { label: "coverage", value: "enquiry → retail" },
     ],
     figures: [
-      { value: "5", label: "vehicle lines: Nammi Box, Nammi Vigo, SERES, Forthing, EGT" },
-      { value: "3", label: "stages: enquiry, booking, retail" },
+      { value: "5", label: "vehicle lines" },
+      { value: "3", label: "stages tracked" },
     ],
+    short: "The sales system I designed and built for five vehicle lines. Everyone logs in to the same live data, and each person sees the view they need.",
     model: "hatch",
     linkLabel: "Open the platform",
     href: "https://maw-vriddhi-sales.vercel.app",
   },
   {
     id: "automated-executive-reporting",
-    title: "The 10 AM report",
+    title: "The 10\u00a0AM report",
     category: "Automation",
     pillar: "data",
     clientWork: true,
@@ -512,9 +515,10 @@ export const caseStudies: CaseStudy[] = [
       { label: "manual work", value: "eliminated" },
     ],
     figures: [
-      { value: "10 AM", label: "in leadership inboxes, every day" },
+      { value: "10 AM", label: "every day" },
       { value: "0", label: "reports compiled by hand" },
     ],
+    short: "Leadership's daily report used to be put together by hand. Now it writes itself and lands in their inboxes at 10 AM, with the areas that need attention flagged.",
     model: "report",
   },
   {
@@ -535,6 +539,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "6", label: "user roles on one platform" },
       { value: "75", label: "documented test cases" },
     ],
+    short: "A pet care platform for the Kathmandu Valley, built alone as my final year project: two mobile apps, a website, an admin dashboard and the backend.",
     model: "dog",
     href: "https://github.com/tamangsuraj/PawSewa---The-best-pet-care-app",
     linkLabel: "See the code on GitHub",
@@ -556,6 +561,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "48,204", label: "hourly traffic records" },
       { value: "0.95", label: "R² for the best model" },
     ],
+    short: "Does knowing the weather help predict how busy the road will be? A research review with a working PySpark model. Co-authored with Ayush Neupane.",
     model: "queue",
   },
   {

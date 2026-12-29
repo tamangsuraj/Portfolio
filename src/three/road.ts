@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PAINT, bake, excavator, hatch, mat, motorbike, roll, suv, tipper, tractor, tyre } from "./machines";
+import { board, dugarSign, logo } from "./logos";
 import { light, makeRenderer } from "./stage";
 
 /**
@@ -374,10 +375,10 @@ function propCalls() {
 function propFood() {
   const g = new THREE.Group();
   g.add(mesh(B(4, 2.2, 2.2), "#fbe9d2", [0, 1.1, -0.6]));
-  g.add(mesh(B(4.3, 0.2, 2.5), PAINT.red, [0, 2.3, -0.6]));
+  g.add(mesh(B(4.3, 0.2, 2.5), PAINT.ink, [0, 2.3, -0.6]));
   g.add(mesh(B(1.5, 1, 0.1), PAINT.glass, [-0.9, 1.05, 0.5]));
   g.add(mesh(B(0.8, 1.6, 0.1), PAINT.green, [1.1, 0.8, 0.5]));
-  for (let i = 0; i < 8; i++) g.add(mesh(B(0.5, 0.06, 0.95), i % 2 ? PAINT.white : PAINT.red, [-1.75 + i * 0.5, 1.8, 0.85], [0.38, 0, 0]));
+  for (let i = 0; i < 8; i++) g.add(mesh(B(0.5, 0.06, 0.95), i % 2 ? PAINT.white : "#ffd90f", [-1.75 + i * 0.5, 1.8, 0.85], [0.38, 0, 0]));
   return g;
 }
 function propSearch() {
@@ -499,18 +500,30 @@ export class RoadWorld {
       return o;
     };
     ["2021", "2023", "2024", "2026", "Now"].forEach((y, i) => at(i, kmStone(y), i === 4 ? -4.6 : -2.9, -2.35, 0.2, 1.05));
-    at(0, bake(propCalls()), 1.2, -4.4, -0.15);
+    at(0, bake(propCalls()), 1.5, -4.0, -0.15);
+    const sign = (i: number, o: THREE.Object3D, dx: number, d: number, up: number, yaw = 0) => {
+      at(i, o, dx, d, yaw).position.y += up;
+    };
+    // phones see a narrower slice of the road, so wide signs shrink to fit
+    if (small) sign(0, board(logo("bhoj", 3.3), 4.1, 2.15, PAINT.white, 3.1), 0.9, -5.9, 3.1);
+    else sign(0, board(logo("bhoj", 4.3), 5.3, 2.75, PAINT.white, 3.1), 1.7, -5.9, 3.1);
     at(1, bake(propFood()), 1.4, -5.2);
+    sign(1, board(logo("foodmandu", 3.9), 4.7, 1.35, "#ffd90f", 0.3), 1.4, -5.4, 2.6);
     at(1, motorbike({ crate: PAINT.marigold }), -0.3, -2.6, 0.5);
     at(1, motorbike({ crate: PAINT.marigold, color: PAINT.blue }), 1.6, -2.6, 0.5);
     await breathe();
     at(2, bake(propSearch()), 1.0, -4.0);
+    sign(2, board(logo("mindrisers", 4.0), 4.6, 1.7, PAINT.white, 0.4), 1.0, -4.6, 4.05);
+    await breathe();
     at(3, bake(propShowroom()), 1.0, -4.1);
+    if (small) sign(3, board(logo("maw", 4.4), 4.9, 0.85, PAINT.white, 0.3), 0.9, -5.2, 3.15);
+    else sign(3, board(logo("maw", 6.7), 7.5, 1.05, PAINT.white, 0.3), 1.0, -5.2, 3.15);
     await breathe();
     at(3, hatch(PAINT.mint), -1.2, -3.4, -0.7);
     at(3, hatch(PAINT.marigold, PAINT.ink), 1.1, -3.4, -0.7);
     at(3, hatch(PAINT.sky, PAINT.white), 3.4, -3.4, -0.7);
     await breathe();
+    sign(4, dugarSign(1.75), 1.9, -7.6, 5.15);
     this.digger = at(4, excavator(), 1.0, -6.6, -0.5, 1.15);
     await breathe();
     at(4, tractor(), -2.4, -4.3, -0.45);

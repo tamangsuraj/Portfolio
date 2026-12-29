@@ -27,7 +27,7 @@ export function Leak() {
   const [book, setBook] = useState(40);
   const [close, setClose] = useState(65);
   const box = useRef<HTMLDivElement>(null);
-  const [w, setW] = useState(1000);
+  const [w, setW] = useState(320);
 
   useEffect(() => {
     const el = box.current!;
@@ -53,9 +53,9 @@ export function Leak() {
         : `Fix the last step. Ten more points on booking to retail adds ${f(gainClose)} sales; the same effort on enquiries adds ${f(gainBook)}.`;
 
   /* three pens side by side */
-  const penGap = w < 640 ? 14 : 40;
+  const penGap = w < 520 ? 14 : 24;
   const penW = (w - penGap * 2) / 3;
-  const cols = w < 640 ? 5 : 10;
+  const cols = w < 520 ? 7 : 9;
   const cell = penW / cols;
   const size = cell / GAP;
   const rows = Math.ceil(TOTAL / cols);
@@ -74,19 +74,17 @@ export function Leak() {
   ];
 
   return (
-    <section className="field-ink on-ink sect" aria-labelledby="leak-heading">
-      <div className="wrap">
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <h2 id="leak-heading" className="t-2 max-w-[12ch]">
-            Find the leak in the funnel.
-          </h2>
-          <p className="lede max-w-[44ch]">
-            A hundred people ask about a car. Move the sliders and see where they stop, and which step is worth fixing
-            first. It's the kind of question I answer at work. The numbers here are made up.
-          </p>
-        </div>
+    <section className="field-ink on-ink half" aria-labelledby="leak-heading">
+      <div>
+        <h2 id="leak-heading" className="t-2">
+          Find the leak.
+        </h2>
+        <p className="mt-4 max-w-[52ch]">
+          A hundred people ask about a car. Move the sliders to see where they stop, and which step is worth fixing
+          first. The numbers are made up; the question is one I answer at work.
+        </p>
 
-        <div ref={box} className="relative mt-6" style={{ height: rows * rowH }} aria-hidden>
+        <div ref={box} className="relative mt-4" style={{ height: rows * rowH }} aria-hidden>
           {cars.map((c) => (
             <span
               key={c.i}
@@ -101,12 +99,12 @@ export function Leak() {
           {pens.map((p, i) => (
             <div key={p.label} className="flex flex-col-reverse justify-end border-t-4 border-current pt-3">
               <dt className="font-medium leading-tight">{p.label}</dt>
-              <dd className={`num text-[clamp(2.4rem,6vw,5rem)] ${tone[i]}`}>{p.n}</dd>
+              <dd className={`num text-[clamp(2.2rem,4vw,3.4rem)] ${tone[i]}`}>{p.n}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr_1.1fr] lg:gap-14">
+        <div className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {(
             [
               ["Enquiry to booking", book, setBook],
@@ -129,7 +127,7 @@ export function Leak() {
               />
             </label>
           ))}
-          <p role="status" className="lede font-semibold">
+          <p role="status" className="min-h-[4.5em] font-semibold sm:col-span-2 sm:min-h-[3em]">
             {verdict}
           </p>
         </div>

@@ -27,6 +27,7 @@ for (const id of ["suv", "tractor", "excavator", "tipper", "bike", "tyre", "hatc
   await save(await page.evaluate((i) => window.still(i, 1800, 1520, i === "report" ? -0.42 : -0.65, 0.3), id), `public/img/models/${id}.webp`, (s) => s.resize(900));
 for (const id of ["suv", "tractor", "excavator", "tipper", "bike", "hatch"])
   await save(await page.evaluate((i) => window.still(i, 1600, 1200, -0.02, 0.06, "side"), id), `public/img/models/side-${id}.webp`, (s) => s.trim().resize(800));
+await save(await page.evaluate(() => window.portrait(960, 1200)), "public/img/models/me.webp");
 await save(await page.evaluate(() => window.road(0, 1920, 1080)), "public/img/road-wide.webp");
 await save(await page.evaluate(() => window.road(0, 900, 1800)), "public/img/road-tall.webp");
 await browser.close();

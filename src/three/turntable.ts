@@ -14,6 +14,7 @@ export class Turntable {
   private pool = new Map<MachineId, THREE.Object3D>();
   private cur?: { o: THREE.Object3D; x: number; k: number };
   private old?: { o: THREE.Object3D; x: number; k: number };
+  private dir: 1 | -1 = 1;
   private yaw = -0.6;
   private vel = 0.25;
   private dragging = false;
@@ -43,13 +44,15 @@ export class Turntable {
     this.cam.position.set(0, 3.1, 11.6);
     this.cam.lookAt(0, 0.85, 0);
   }
-  show(id: MachineId) {
+  /** dir 1 enters from behind, -1 reverses in from the front. */
+  show(id: MachineId, dir: 1 | -1 = 1) {
+    this.dir = dir;
     let o = this.pool.get(id);
     if (!o) this.pool.set(id, (o = BUILD[id]()));
     if (this.cur?.o === o) return;
     if (this.old) this.spin.remove(this.old.o);
     this.old = this.cur;
-    this.cur = { o, x: this.still || !this.old ? 0 : -7, k: FIT[id] ?? 1 };
+    this.cur = { o, x: this.still || !this.old ? 0 : -7 * dir, k: FIT[id] ?? 1 };
     if (this.still && this.old) {
       this.spin.remove(this.old.o);
       this.old = undefined;
@@ -99,8 +102,8 @@ export class Turntable {
     };
     if (this.cur) move(this.cur, 0, 5);
     if (this.old) {
-      move(this.old, 7, 4);
-      if (this.old.x > 4) {
+      move(this.old, 7 * this.dir, 4);
+      if (Math.abs(this.old.x) > 4) {
         this.spin.remove(this.old.o);
         this.old = undefined;
       }

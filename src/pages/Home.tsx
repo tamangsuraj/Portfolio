@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { CtaBand } from "../components/CtaBand";
 import { Faq } from "../components/Faq";
-import { about, dataCaseStudies, homeFaqs, skills } from "../data/content";
-import { CaseStudyGrid } from "../sections/CaseStudyGrid";
+import { about, homeFaqs, skills } from "../data/content";
 import { Concepts } from "../sections/Concepts";
 import { Fleet } from "../sections/Fleet";
 import { Journey } from "../sections/Journey";
 import { Leak } from "../sections/Leak";
+import { Dirty } from "../sections/Dirty";
+import { Projects } from "../sections/Projects";
 import { Portrait } from "../sections/Portrait";
 import { Seo } from "../seo/Seo";
 import {
@@ -49,13 +50,19 @@ export function Component() {
 
       <Journey />
       <Fleet />
-      <Leak />
+      <div className="grid lg:grid-cols-2">
+        <Leak />
+        <Dirty />
+      </div>
 
       <section aria-labelledby="work-heading">
-        <h2 id="work-heading" className="wrap t-2 pb-10 pt-[clamp(4.5rem,9vw,9rem)]">
-          Things I've built
-        </h2>
-        <CaseStudyGrid studies={dataCaseStudies} />
+        <div className="wrap grid gap-6 pb-12 pt-[clamp(4.5rem,9vw,9rem)] lg:grid-cols-2 lg:gap-16">
+          <h2 id="work-heading" className="t-1 !text-[clamp(2.4rem,5.6vw,5.2rem)]">
+            Things I've built
+          </h2>
+          <p className="lede max-w-[40ch] self-end">Don't take my word for it. Each one has something here you can try.</p>
+        </div>
+        <Projects />
       </section>
 
       <Concepts />
