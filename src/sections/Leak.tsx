@@ -77,11 +77,11 @@ export function Leak() {
     <section className="field-ink on-ink half" aria-labelledby="leak-heading">
       <div>
         <h2 id="leak-heading" className="t-2">
-          Find the leak.
+          Where do buyers drop off?
         </h2>
         <p className="mt-4 max-w-[52ch]">
-          A hundred people ask about a car. Move the sliders to see where they stop, and which step is worth fixing
-          first. The numbers are made up; the question is one I answer at work.
+          Imagine a hundred people asking about a car. Move the sliders to see where they stop, and which step is
+          worth fixing first. All numbers are invented.
         </p>
 
         <div ref={box} className="relative mt-4" style={{ height: rows * rowH }} aria-hidden>

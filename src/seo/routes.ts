@@ -69,7 +69,7 @@ export const ROUTES: RouteMeta[] = [
     path: "/",
     title: "Suraj Tamang, Senior Data Analyst in Kathmandu, Nepal",
     description:
-      "Senior data analyst at MV Dugar, Kathmandu. Dashboards, SQL data models and automated reporting for seven automotive brands, plus websites for Nepali businesses.",
+      "Senior data analyst in Kathmandu, available for freelance work. Sales dashboards, SQL data models, automated reporting and websites for businesses.",
     h1: "Suraj Tamang",
     navLabel: "Home",
     group: "primary",
@@ -93,7 +93,7 @@ export const ROUTES: RouteMeta[] = [
     path: "/about/",
     title: "About Suraj Tamang, Data Analyst in Kathmandu, Nepal",
     description:
-      "Senior Data Analyst at MV Dugar with a First Class BSc (Hons) in Computer Science. Career, education, research and the way I run a project.",
+      "Senior data analyst with a First Class BSc (Hons) in Computer Science. Career, education, research and the way I run a project.",
     h1: "About Suraj Tamang",
     navLabel: "About",
     group: "primary",
@@ -249,7 +249,7 @@ export const ROUTES: RouteMeta[] = [
     title: "Contact Suraj Tamang — Kathmandu, Nepal",
     description:
       "Tell me what you're trying to measure or sell, and I'll tell you what it takes. Email, phone and a short project brief form. Based in Kathmandu, available remotely.",
-    h1: "Contact",
+    h1: "What brings you here?",
     navLabel: "Contact",
     group: "primary",
     intent: "transactional",

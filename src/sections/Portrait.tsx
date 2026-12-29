@@ -4,7 +4,7 @@ import { useCapabilities } from "../hooks/useCapabilities";
 import type { Exhibits } from "../three/exhibits";
 
 /** Suraj as a 3D character. Watches the pointer; a click lifts the sunglasses. */
-export function Portrait() {
+export function Portrait({ bare = false, signal }: { bare?: boolean; signal?: { n: number; peek: boolean } }) {
   const { webgl, reducedMotion } = useCapabilities();
   const view = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Exhibits | null>(null);
@@ -48,14 +48,20 @@ export function Portrait() {
     };
   }, [live]);
 
+  useEffect(() => {
+    if (!signal?.n) return;
+    if (signal.peek) engine.current?.poke("me");
+    else engine.current?.set("me", signal.n);
+  }, [signal]);
+
   const look = (e: PointerEvent<HTMLElement>, over: boolean) => {
     const b = e.currentTarget.getBoundingClientRect();
     engine.current?.point("me", ((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2, over);
   };
 
   return (
-    <div className="max-w-[24rem]">
-      <div className="portrait">
+    <div className={bare ? undefined : "max-w-[24rem]"}>
+      <div className={bare ? "portrait portrait-bare" : "portrait"}>
         {!ready && <Still name="me" width={960} height={1200} alt="Cartoon of Suraj Tamang in a green double-breasted suit and sunglasses" />}
         <canvas ref={view} role="img" aria-label="Cartoon of Suraj Tamang in a green double-breasted suit and sunglasses" hidden={!live} />
         {ready && (

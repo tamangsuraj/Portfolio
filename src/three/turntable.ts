@@ -3,7 +3,7 @@ import { BUILD, PAINT, mat, roll, type MachineId } from "./machines";
 import { light, makeRenderer } from "./stage";
 
 /** Small machines are shown larger so each one fills the stand. */
-const FIT: Partial<Record<MachineId, number>> = { bike: 1.75, tyre: 1.4, suv: 1.35, tractor: 1.3, excavator: 1.05, tipper: 1.02 };
+const FIT: Partial<Record<MachineId, number>> = { bike: 1.75, hatch: 1.6, crossover: 1.4, offroader: 1.25, tyre: 1.4, suv: 1.35, tractor: 1.3, excavator: 1.05, tipper: 1.02 };
 
 /** One machine on a stand. Swapping drives the old one off and the new one on. */
 export class Turntable {

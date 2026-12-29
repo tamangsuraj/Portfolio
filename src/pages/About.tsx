@@ -1,13 +1,23 @@
+import { Link } from "react-router-dom";
 import { CtaBand } from "../components/CtaBand";
-import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
-import { about, experience, identity, methodology, skills } from "../data/content";
-import { Portrait } from "../sections/Portrait";
+import { TalkHeader, type Line } from "../components/TalkHeader";
+import { about, identity, methodology, skills } from "../data/content";
+import { CareerRoad } from "../sections/CareerRoad";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
 import { personSchema, profilePageSchema, webPageSchema } from "../seo/schema";
 
 const PATH = "/about/";
+
+const LINES: Line[] = [
+  { ask: "What do you do?", say: "I find what the numbers are saying, agree what they mean, and build the dashboard or report that gets them used." },
+  { ask: "Can I hire you?", say: "Yes, for a few freelance projects at a time. If your date isn't realistic, I'll say so before you commit." },
+  { ask: "Which tools?", say: "SQL, Excel and Python for the analysis, Tableau and Power BI for dashboards. If no tool fits, I build the app." },
+  { ask: "How did you start?", say: "Answering customer calls. At Foodmandu I used Excel to rework how service quality was judged, and data took over from there." },
+  { ask: "And outside work?", say: "I built PawSewa, a pet care platform. Next I'd like to research technology made for animals." },
+  { ask: "Take off the glasses", say: "Fine. But only for a second.", peek: true },
+];
 
 export function Component() {
   const route = getRoute(PATH)!;
@@ -35,54 +45,37 @@ export function Component() {
         ]}
       />
 
-      <PageHeader
-        path={PATH}
-        h1={route.h1}
-        field="field-marigold"
-        rider="suv"
-        lede="Senior data analyst in Kathmandu, with a first class degree in computer science and a career that started in customer service."
-      />
+      <TalkHeader path={PATH} h1={route.h1} field="field-sky" hello="Namaste! Ask me something." lines={LINES} />
 
       <section className="sect" aria-labelledby="bio-heading">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20">
-          <Portrait />
+        <div className="wrap sect-grid">
+          <h2 id="bio-heading" className="t-2 max-w-[12ch]">
+            From the phones to the dashboards.
+          </h2>
           <div>
-            <h2 id="bio-heading" className="sr-only">
-              Biography
-            </h2>
             <div className="prose-copy lede">
               {about.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <a href={identity.resume} download className="btn mt-9">
-              Download CV
-            </a>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link to="/contact/" className="btn">
+                Work with me
+              </Link>
+              <a href={identity.resume} download className="btn btn-ghost">
+                Download CV
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="field-mist sect" aria-labelledby="career-heading">
         <div className="wrap">
-          <h2 id="career-heading" className="t-2 mb-10">
-            Career
+          <h2 id="career-heading" className="t-2">
+            Drive through my career
           </h2>
-          <ol className="ledger">
-            {experience.map((job) => (
-              <li key={job.company} className="grid gap-x-12 gap-y-4 py-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-                <div>
-                  <h3 className="t-3">{job.company}</h3>
-                  <p className="font-medium">{job.role}</p>
-                  <p className="mt-1 font-semibold text-red">{job.period.replace(" – ", " to ").replace("Present", "now")}</p>
-                </div>
-                <ul className="max-w-[66ch] space-y-2.5">
-                  {job.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <CareerRoad />
         </div>
       </section>
 

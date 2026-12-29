@@ -77,6 +77,7 @@ const ROLES = [
 ];
 function PetsPlay({ engine }: { engine: Engine }) {
   const [r, setR] = useState(0);
+  const [fed, setFed] = useState(0);
   return (
     <>
       <p className="play-title">Six kinds of user, one platform</p>
@@ -84,9 +85,17 @@ function PetsPlay({ engine }: { engine: Engine }) {
       <p className="play-note" aria-live="polite">
         {ROLES[r].gets}
       </p>
-      <button type="button" className="btn btn-ghost btn-sm mt-4" onClick={() => engine.current?.poke("pets")}>
-        Pet the dog
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button type="button" className="btn btn-sm" onClick={() => (setFed(fed + 1), engine.current?.feed("pets"))}>
+          Feed the dog
+        </button>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => engine.current?.poke("pets")}>
+          Pet the dog
+        </button>
+      </div>
+      <p className="mt-3 min-h-[1.5em]" aria-live="polite">
+        {fed === 0 ? "" : fed < 5 ? `${fed} ${fed === 1 ? "biscuit" : "biscuits"} so far.` : `${fed} biscuits. Still says it's hungry.`}
+      </p>
     </>
   );
 }

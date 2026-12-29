@@ -1,10 +1,8 @@
-import { Link } from "react-router-dom";
 import { CtaBand } from "../components/CtaBand";
 import { Faq } from "../components/Faq";
 import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
-import { ServiceCards } from "../components/ServiceCards";
-import { dataServices, webServices } from "../data/content";
+import { Loader } from "../sections/Loader";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
 import { collectionPageSchema, faqSchema, localBusinessSchema } from "../seo/schema";
@@ -72,38 +70,10 @@ export function Component() {
         h1={route.h1}
         field="field-mist"
         rider="excavator"
-        lede="Reporting that tells you how the business is doing, and websites that bring business in. Taken on alongside my day job, a few at a time."
+        lede="Load the truck with what you need and see a starting price. I take on a few freelance projects at a time, in Kathmandu or remotely."
       />
 
-      <section className="sect" aria-labelledby="data-services-heading">
-        <div className="wrap">
-          <div className="mb-10 grid gap-5 lg:grid-cols-2 lg:gap-16">
-            <h2 id="data-services-heading" className="t-2">
-              Data and reporting
-            </h2>
-            <p className="lede max-w-[46ch]">Dashboards, automated reports, business analysis and spreadsheets, from someone who does this all day.</p>
-          </div>
-          <ServiceCards services={dataServices} pillarPath="data" brief />
-          <Link to="/services/data/" className="link mt-8 inline-block text-lg font-bold">
-            What's included in data work
-          </Link>
-        </div>
-      </section>
-
-      <section className="sect" aria-labelledby="web-services-heading">
-        <div className="wrap">
-          <div className="mb-10 grid gap-5 lg:grid-cols-2 lg:gap-16">
-            <h2 id="web-services-heading" className="t-2">
-              Websites
-            </h2>
-            <p className="lede max-w-[46ch]">For restaurants, cafes, hotels, shops and showrooms. Fast on mobile data, and you can update them yourself.</p>
-          </div>
-          <ServiceCards services={webServices} pillarPath="web" brief />
-          <Link to="/services/web/" className="link mt-8 inline-block text-lg font-bold">
-            What's included in a website
-          </Link>
-        </div>
-      </section>
+      <Loader />
 
       <Faq items={FAQS} heading="Working together" />
       <RelatedLinks path={PATH} />

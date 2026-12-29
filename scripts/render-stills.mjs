@@ -23,7 +23,7 @@ await page.waitForFunction("window.ready && window.road");
 await mkdir("public/img/models", { recursive: true });
 const save = (url, file, fn = (s) => s) => fn(sharp(Buffer.from(url.split(",")[1], "base64"))).webp({ quality: 86, alphaQuality: 90 }).toFile(file);
 
-for (const id of ["suv", "tractor", "excavator", "tipper", "bike", "tyre", "hatch", "dog", "report", "queue"])
+for (const id of ["suv", "tractor", "excavator", "tipper", "bike", "tyre", "hatch", "crossover", "offroader", "dog", "report", "queue"])
   await save(await page.evaluate((i) => window.still(i, 1800, 1520, i === "report" ? -0.42 : -0.65, 0.3), id), `public/img/models/${id}.webp`, (s) => s.resize(900));
 for (const id of ["suv", "tractor", "excavator", "tipper", "bike", "hatch"])
   await save(await page.evaluate((i) => window.still(i, 1600, 1200, -0.02, 0.06, "side"), id), `public/img/models/side-${id}.webp`, (s) => s.trim().resize(800));

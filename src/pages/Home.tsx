@@ -42,7 +42,7 @@ export function Component() {
             path: PATH,
             title: "Suraj Tamang, Senior Data Analyst in Kathmandu, Nepal",
             description:
-              "Senior data analyst at MV Dugar, Kathmandu. Dashboards, SQL data models and automated reporting for seven automotive brands, plus websites for Nepali businesses.",
+              "Senior data analyst in Kathmandu, available for freelance work. Sales dashboards, SQL data models, automated reporting and websites for businesses.",
           }),
           faqSchema(PATH, homeFaqs),
         ]}

@@ -281,6 +281,240 @@ main:focus-visible {
   }
 }
 
+/* ---------- talking header ---------- */
+.talk {
+  display: grid;
+  gap: 2rem;
+  padding-top: 7rem;
+}
+.talk-me {
+  align-self: end;
+  justify-self: center;
+  width: min(74vw, 21rem);
+}
+.portrait.portrait-bare {
+  border-radius: 0;
+  background: none;
+}
+.bubble {
+  position: relative;
+  max-width: 33rem;
+  min-height: 8.6rem;
+  margin-top: 1.75rem;
+  padding: 1.3rem 1.5rem 1.1rem;
+  border-radius: 14px;
+  background: var(--snow);
+}
+.bubble p {
+  animation: pop 0.4s var(--ease);
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+.talk .choices {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+}
+.talk .choice[aria-pressed="false"] {
+  background: var(--snow);
+}
+.talk .choice[aria-pressed="true"] {
+  background: var(--ink);
+}
+@media (min-width: 900px) {
+  .talk {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .talk-copy {
+    padding-bottom: 4rem;
+  }
+  .talk-me {
+    width: min(34vw, 30rem);
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    left: calc(100% - 2px);
+    top: 2.2rem;
+    border: 0.8rem solid transparent;
+    border-left: 1.5rem solid var(--snow);
+    border-right: 0;
+  }
+}
+
+/* ---------- career road ---------- */
+.career {
+  position: relative;
+  margin-inline: calc(var(--gut) * -1);
+  padding: clamp(6.5rem, 13vw, 11rem) var(--gut) 0;
+  overflow: clip;
+}
+.career > .road-strip {
+  margin-inline: calc(var(--gut) * -1);
+}
+.career-jeep {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: left 1.1s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.career-jeep img {
+  position: absolute;
+  bottom: 7.6rem;
+  max-width: none;
+  width: clamp(105px, 17vw, 220px);
+  height: auto;
+  margin-left: calc(clamp(105px, 17vw, 220px) / -2);
+}
+.career-stops {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.career-stops button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 6rem;
+  font-weight: 650;
+}
+.stone {
+  padding: 1.5rem 0.55rem 0.3rem;
+  border-radius: 2rem 2rem 4px 4px;
+  background: linear-gradient(var(--marigold) 1.3rem, var(--snow) 1.3rem);
+  font-weight: 750;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  transition: transform 0.3s var(--ease);
+}
+.career-stops button:hover .stone {
+  transform: translateY(4px);
+}
+.career-stops button[aria-pressed="true"] .stone {
+  background: linear-gradient(var(--marigold) 1.3rem, var(--ink) 1.3rem);
+  color: var(--snow);
+}
+.career-job {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 1rem 3rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
+}
+.career-job[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s 0.35s, transform 0.6s 0.35s var(--ease);
+}
+@media (min-width: 900px) {
+  .career-job {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
+
+/* ---------- services truck ---------- */
+.loader {
+  display: grid;
+  gap: 2rem;
+}
+.loader-stage {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  align-self: start;
+  margin-inline: calc(var(--gut) * -1);
+  background: var(--sky);
+}
+.loader-view {
+  position: relative;
+  height: 30svh;
+}
+.loader-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.6rem;
+  padding: 0.4rem var(--gut) 0.7rem;
+}
+.crate-row {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.2rem 0;
+  text-align: left;
+}
+.crate {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 6px;
+  box-shadow: inset 0 0.4rem 0 -0.15rem var(--snow), inset 0 -0.4rem 0 -0.15rem var(--snow), inset 0 0 0 2px var(--ink);
+  transition: transform 0.35s var(--ease);
+}
+.crate-row:hover .crate {
+  transform: translateY(-4px) rotate(-6deg);
+}
+.crate-act {
+  min-width: 5.6rem;
+  padding: 0.6rem 0.8rem 0.45rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-weight: 650;
+  line-height: 1.1;
+  text-align: center;
+}
+.crate-row:hover .crate-act {
+  background: var(--mist);
+}
+.crate-row[aria-pressed="true"] .crate-act {
+  background: var(--ink);
+  color: var(--snow);
+}
+@media (min-width: 1000px) {
+  .loader {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .loader-stage {
+    top: 6rem;
+    order: 2;
+    margin: 0;
+    border-radius: 14px;
+  }
+  .loader-view {
+    height: min(30rem, 56svh);
+  }
+  .loader-total {
+    min-height: 8rem;
+    padding: 0.5rem 1.6rem 1.4rem;
+  }
+}
+
+/* ---------- message on its way ---------- */
+.brief-road {
+  position: relative;
+  height: 6.6rem;
+  overflow: hidden;
+  border-bottom: 1rem solid var(--road);
+}
+.brief-road > div {
+  position: absolute;
+  bottom: -2px;
+  width: 7.5rem;
+  transition: left 0.9s var(--ease);
+}
+.brief-road[data-sent] > div {
+  transition: left 1.6s cubic-bezier(0.6, 0, 0.9, 0.5);
+}
+
 /* ---------- journey ---------- */
 .journey {
   position: relative;
@@ -378,7 +612,7 @@ main:focus-visible {
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.55rem 0 0.4rem;
+  padding: 0.45rem 0 0.25rem;
   border-bottom: 2px solid rgba(20, 32, 75, 0.25);
   text-align: left;
   transition: padding 0.35s var(--ease), border-color 0.2s;
@@ -386,7 +620,7 @@ main:focus-visible {
 .fleet-item .fleet-name {
   font-weight: 700;
   font-stretch: 112%;
-  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  font-size: clamp(1.25rem, 1.75vw, 1.7rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
   transition: font-stretch 0.35s var(--ease), font-weight 0.35s;

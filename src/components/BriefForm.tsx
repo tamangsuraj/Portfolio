@@ -1,9 +1,22 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { identity } from "../data/content";
+import { Still } from "./Still";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function BriefForm() {
+const WHEN = ["This month", "In the next few months", "Just exploring"];
+
+/** `starter` opens the message for the visitor until they write their own. */
+export function BriefForm({ starter = "", topic = "" }: { starter?: string; topic?: string }) {
+  const [text, setText] = useState("");
+  const [who, setWho] = useState({ name: "", email: "" });
+  const [when, setWhen] = useState(-1);
+  const given = useRef("");
+  useEffect(() => {
+    if (!starter) return;
+    setText((t) => (t === "" || t === given.current ? starter : t));
+    given.current = starter;
+  }, [starter]);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const successRef = useRef<HTMLDivElement>(null);
@@ -29,6 +42,8 @@ export function BriefForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           ...data,
+          ...(topic && { topic }),
+          ...(when >= 0 && { timing: WHEN[when] }),
           _subject: `New brief from ${data.name || "the portfolio"}`,
           _template: "table",
           _captcha: "false",
@@ -40,6 +55,9 @@ export function BriefForm() {
         throw new Error(body?.message || `Request failed (${res.status})`);
       }
       form.reset();
+      setText("");
+      setWho({ name: "", email: "" });
+      setWhen(-1);
       setStatus("sent");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -47,8 +65,20 @@ export function BriefForm() {
     }
   }
 
+  const own = text.trim().length > given.current.trim().length + 5;
+  const steps = [who.name.trim(), /.+@.+\..+/.test(who.email), own, when >= 0].filter(Boolean).length;
+  const road = (
+    <div className="brief-road" data-sent={status === "sent" || undefined} aria-hidden>
+      <div style={{ left: status === "sent" ? "130%" : `calc((100% - 7.5rem) * ${steps / 4})` }}>
+        <Still name="side-bike" width={800} height={500} eager />
+      </div>
+    </div>
+  );
+
   if (status === "sent") {
     return (
+      <>
+      {road}
       <div
         ref={successRef}
         role="status"
@@ -62,13 +92,15 @@ export function BriefForm() {
           Send another
         </button>
       </div>
+      </>
     );
   }
 
   const busy = status === "sending";
 
   return (
-    <form onSubmit={onSubmit} className="mt-9 space-y-5">
+    <form onSubmit={onSubmit} className="space-y-5">
+      {road}
       {/* honeypot: hidden from people, irresistible to bots */}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
@@ -77,7 +109,7 @@ export function BriefForm() {
           <label className="field-label" htmlFor="brief-name">
             Name
           </label>
-          <input id="brief-name" name="name" required disabled={busy} autoComplete="name" className="field" />
+          <input id="brief-name" name="name" value={who.name} onChange={(e) => setWho({ ...who, name: e.target.value })} required disabled={busy} autoComplete="name" className="field" />
         </div>
         <div>
           <label className="field-label" htmlFor="brief-email">
@@ -87,6 +119,8 @@ export function BriefForm() {
             id="brief-email"
             name="email"
             type="email"
+            value={who.email}
+            onChange={(e) => setWho({ ...who, email: e.target.value })}
             required
             disabled={busy}
             autoComplete="email"
@@ -109,12 +143,27 @@ export function BriefForm() {
         <textarea
           id="brief-message"
           name="message"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
           required
           rows={5}
           disabled={busy}
           placeholder="What does the business do, and what do you want to happen? A couple of sentences is plenty."
           className="field resize-y"
         />
+      </div>
+
+      <div>
+        <p className="field-label" id="when-label">
+          When? <span className="font-medium text-dim">(optional)</span>
+        </p>
+        <div role="group" aria-labelledby="when-label" className="choices !mt-0">
+          {WHEN.map((w, i) => (
+            <button key={w} type="button" className="choice" aria-pressed={when === i} onClick={() => setWhen(when === i ? -1 : i)}>
+              {w}
+            </button>
+          ))}
+        </div>
       </div>
 
       <button type="submit" disabled={busy} className="btn disabled:cursor-not-allowed disabled:opacity-60">

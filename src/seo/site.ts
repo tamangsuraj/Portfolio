@@ -24,7 +24,7 @@ export const PERSON = {
   jobTitle: "Senior Data Analyst",
   /** Short, plain-language descriptor. Reused in Person schema and OG fallbacks. */
   description:
-    "Senior data analyst at MV Dugar in Kathmandu, Nepal. Builds sales dashboards, SQL data models and automated reporting, plus websites for restaurants and small businesses.",
+    "Senior data analyst in Kathmandu, Nepal. Builds sales dashboards, SQL data models and automated reporting, plus websites for restaurants and small businesses.",
   email: "tamangsuraj003@gmail.com",
   telephone: "+977-9761667516",
   // Points at a generated variant — the 1.27 MB source PNG is no longer deployed.

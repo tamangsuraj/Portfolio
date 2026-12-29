@@ -279,6 +279,91 @@ export function hatch(color = PAINT.mint, roof = PAINT.white) {
   return bake(g);
 }
 
+/** Compact electric SUV: cladding, floating roof, full-width light bar. */
+export function crossover(color = PAINT.blue) {
+  const g = new THREE.Group();
+  const p = mat(color, 0.26);
+  const arches = [{ x: -0.84, r: 0.36, y: 0.32 }, { x: 0.86, r: 0.36, y: 0.32 }];
+  const b = new THREE.Shape();
+  b.moveTo(-1.32, 0.262);
+  for (const a of arches) {
+    b.lineTo(a.x - 0.3554, 0.262);
+    b.absarc(a.x, a.y, 0.36, Math.PI + 0.16, -0.16, true);
+  }
+  b.lineTo(1.32, 0.262);
+  b.quadraticCurveTo(1.42, 0.62, 1.28, 0.78);
+  b.quadraticCurveTo(1.0, 0.9, 0.62, 0.93);
+  b.lineTo(-1.18, 0.98);
+  b.quadraticCurveTo(-1.4, 0.86, -1.32, 0.262);
+  add(g, slab(b, 1.18, 0.08), p);
+  const c = new THREE.Shape();
+  c.moveTo(-1.16, 0.92);
+  c.quadraticCurveTo(-0.98, 1.24, -0.66, 1.33);
+  c.quadraticCurveTo(-0.1, 1.42, 0.2, 1.29);
+  c.quadraticCurveTo(0.5, 1.12, 0.76, 0.88);
+  add(g, slab(c, 1.04, 0.08), glass());
+  // the roof panel follows the glass line, so it sits flush
+  const line = c.getPoints(24).filter((q) => q.x > -0.98 && q.x < 0.24);
+  const roof = [...line.map((q): Pt => [q.x, q.y + 0.03]), ...line.reverse().map((q): Pt => [q.x, q.y - 0.08])];
+  add(g, slab(roof, 0.96, 0.02), mat(PAINT.white, 0.35));
+  for (const z of [-0.6, 0.6]) {
+    for (const a of arches) {
+      const ring = new THREE.Shape();
+      ring.absarc(a.x, a.y, 0.43, 0, Math.PI, false);
+      ring.absarc(a.x, a.y, 0.36, Math.PI, 0, true);
+      add(g, slab(ring, 0.06, 0.015), dark(), [0, 0, z * 0.98]);
+    }
+    add(g, box(0.98, 0.12, 0.07, 0.025), dark(), [0.01, 0.33, z * 0.98]);
+    add(g, box(0.06, 0.4, 0.04, 0.015), p, [-0.32, 1.13, z * 0.87]);
+    add(g, box(0.13, 0.1, 0.12, 0.04), p, [0.52, 1.0, z * 1.03]);
+    for (const x of [-0.5, 0.2]) add(g, box(0.16, 0.025, 0.02, 0.008), steel(), [x, 0.8, z * 0.985]);
+    add(g, box(0.08, 0.12, 0.22, 0.03), lamp(), [1.32, 0.56, z * 0.72]);
+  }
+  add(g, box(0.04, 0.045, 0.98, 0.015), lamp(), [1.33, 0.71, 0]);
+  add(g, box(0.05, 0.06, 1.0, 0.02), mat("#ff4a3d", 0.3, 0, 0.5), [-1.35, 0.76, 0]);
+  add(g, box(0.08, 0.14, 0.9, 0.03), dark(), [1.33, 0.38, 0]);
+  add(g, box(0.08, 0.14, 0.9, 0.03), dark(), [-1.33, 0.4, 0]);
+  for (const x of [-0.84, 0.86]) for (const z of [-0.5, 0.5]) wheel(g, [x, 0.32, z], 0.32, 0.22, PAINT.steel);
+  return bake(g);
+}
+
+/** The big square electric off-roader: wide, flat-sided, on very large tyres. */
+export function offroader(color = "#7d8f86") {
+  const g = new THREE.Group();
+  const p = mat(color, 0.45);
+  const xs = [-1.0, 1.02];
+  add(g, slab([
+    [-1.62, 0.52], [-1.48, 0.4], [-1.42, 0.4], [-1.36, 0.74], [-1.2, 0.88], [-0.8, 0.88], [-0.64, 0.74], [-0.56, 0.4],
+    [0.58, 0.4], [0.66, 0.74], [0.82, 0.88], [1.22, 0.88], [1.38, 0.74], [1.44, 0.44], [1.58, 0.56],
+    [1.6, 0.94], [1.5, 1.05], [0.56, 1.1], [-1.56, 1.1], [-1.62, 1.02],
+  ], 1.36, 0.05), p);
+  // squared arch flares
+  for (const x of xs) for (const z of [-0.68, 0.68]) {
+    add(g, slab([[x - 0.52, 0.4], [x - 0.44, 0.78], [x - 0.26, 0.96], [x + 0.26, 0.96], [x + 0.44, 0.78], [x + 0.52, 0.4], [x + 0.42, 0.4], [x + 0.36, 0.72], [x + 0.2, 0.87], [x - 0.2, 0.87], [x - 0.36, 0.72], [x - 0.42, 0.4]], 0.16, 0.02), dark(), [0, 0, z]);
+  }
+  add(g, slab([[-1.5, 1.06], [-1.36, 1.52], [0.16, 1.52], [0.52, 1.06]], 1.18, 0.04), glass());
+  add(g, box(1.62, 0.09, 1.24, 0.035), p, [-0.6, 1.55, 0]);
+  add(g, box(1.2, 0.03, 0.9, 0.012), dark(), [-0.6, 1.605, 0]);
+  for (const z of [-0.6, 0.6]) {
+    for (const x of [-1.38, -0.92, -0.26]) add(g, box(0.1, 0.48, 0.05, 0.015), p, [x, 1.3, z]);
+    strut(g, [0.54, 1.08, z * 0.98], [0.18, 1.53, z * 0.98], 0.04, p);
+    add(g, box(0.12, 0.18, 0.14, 0.03), dark(), [0.42, 1.24, z * 1.25]);
+    add(g, box(1.06, 0.08, 0.16, 0.03), dark(), [0, 0.36, z * 1.14]);
+    for (const x of [-0.72, -0.08]) add(g, box(0.18, 0.04, 0.03, 0.01), dark(), [x, 0.98, z * 1.145]);
+    for (const y of [0.74, 0.86]) add(g, box(0.05, 0.075, 0.26, 0.015), lamp(), [1.6, y, z * 0.8]);
+    add(g, box(0.05, 0.26, 0.09, 0.015), mat("#ff4a3d", 0.3, 0, 0.5), [-1.63, 0.86, z * 0.94]);
+    add(g, new THREE.TorusGeometry(0.06, 0.02, 8, 18), mat(PAINT.marigold), [1.68, 0.5, z * 0.7], [0, Math.PI / 2, 0]);
+  }
+  add(g, box(0.04, 0.2, 0.62, 0.015), dark(), [1.6, 0.8, 0]);
+  add(g, box(0.05, 0.035, 0.62, 0.012), lamp(), [1.625, 0.8, 0]);
+  add(g, box(0.2, 0.17, 1.34, 0.04), dark(), [1.6, 0.5, 0]);
+  add(g, box(0.18, 0.17, 1.32, 0.04), dark(), [-1.62, 0.5, 0]);
+  for (const z of [-0.36, 0.36]) add(g, slab([[0.66, 1.08], [1.42, 1.03], [1.42, 1.08], [0.66, 1.14]], 0.2, 0.015), p, [0, 0, z]);
+  for (let i = 0; i < 4; i++) add(g, box(0.06, 0.05, 0.16, 0.015), lamp(), [0.22, 1.6, -0.42 + i * 0.28]);
+  for (const x of xs) for (const z of [-0.58, 0.58]) wheel(g, [x, 0.42, z], 0.42, 0.3, PAINT.steel, 16);
+  return bake(g);
+}
+
 export function tractor() {
   const g = new THREE.Group();
   const p = mat(PAINT.green, 0.34);
@@ -359,6 +444,35 @@ export function tipper() {
   heap.scale(1.12, 0.42, 0.55);
   add(bed, heap, mat("#8d94a8", 0.95), [1.26, 0.52, 0]);
   for (const x of [-1.3, -0.62, 1.34]) for (const z of [-0.5, 0.5]) wheel(g, [x, 0.33, z], 0.33, x > 0 ? 0.2 : 0.3, PAINT.red);
+  return bake(g);
+}
+
+/** Flatbed in the painted style of Nepali highway trucks. */
+export function lorry() {
+  const g = new THREE.Group();
+  const p = mat(PAINT.red, 0.36), b = mat(PAINT.blue, 0.45), gold = mat(PAINT.marigold, 0.45), white = mat(PAINT.white, 0.5);
+  for (const z of [-0.26, 0.26]) add(g, box(4.0, 0.16, 0.1, 0.02), dark(), [-0.2, 0.52, z]);
+  add(g, slab([[1.0, 0.44], [1.94, 0.44], [1.98, 0.98], [1.9, 1.62], [1.06, 1.68], [1.0, 1.6]], 1.3, 0.07), p);
+  add(g, box(0.05, 0.5, 1.08, 0.02), glass(), [1.945, 1.3, 0], [0, 0, 0.12]);
+  // crown board over the cab
+  add(g, slab([[-0.7, 0], [0.7, 0], [0.7, 0.26], [0.34, 0.42], [-0.34, 0.42], [-0.7, 0.26]], 0.14, 0.03), b, [1.72, 1.66, 0], [0, Math.PI / 2, 0]);
+  for (const z of [-0.44, 0, 0.44]) add(g, cyl(z ? 0.1 : 0.14, 0.04, 24), gold, [1.81, z ? 1.8 : 1.86, z], [0, 0, Math.PI / 2]);
+  for (let i = 0; i < 7; i++) add(g, box(0.05, 0.1, 0.1, 0.02), i % 2 ? white : gold, [2.0, 0.92, -0.45 + i * 0.15], [Math.PI / 4, 0, 0]);
+  for (const z of [-0.65, 0.65]) {
+    add(g, box(0.46, 0.4, 0.03, 0.015), glass(), [1.5, 1.3, z]);
+    add(g, box(0.86, 0.07, 0.03, 0.01), gold, [1.48, 0.94, z * 1.005]);
+    add(g, box(0.05, 0.3, 0.12, 0.02), dark(), [1.92, 1.34, z * 1.16]);
+    add(g, cyl(0.1, 0.05, 20), lamp(), [1.985, 0.68, z * 0.72], [0, 0, Math.PI / 2]);
+    // low sides with painted diamonds
+    add(g, box(2.72, 0.46, 0.08, 0.02), b, [-0.5, 0.94, z]);
+    add(g, box(2.76, 0.06, 0.11, 0.02), gold, [-0.5, 1.18, z]);
+    for (let i = 0; i < 6; i++) add(g, box(0.19, 0.19, 0.03, 0.01), i % 2 ? white : gold, [-1.62 + i * 0.45, 0.93, z * 1.075], [0, 0, Math.PI / 4]);
+  }
+  add(g, box(0.16, 0.18, 1.34, 0.04), white, [1.98, 0.46, 0]);
+  add(g, box(2.72, 0.1, 1.3, 0.02), mat("#c99a62", 0.85), [-0.5, 0.7, 0]);
+  add(g, box(0.08, 0.95, 1.3, 0.02), b, [0.86, 1.15, 0]);
+  add(g, box(0.08, 0.46, 1.3, 0.02), b, [-1.84, 0.94, 0]);
+  for (const x of [-1.42, -0.74, 1.5]) for (const z of [-0.52, 0.52]) wheel(g, [x, 0.33, z], 0.33, x > 0 ? 0.2 : 0.3, PAINT.marigold);
   return bake(g);
 }
 
@@ -560,7 +674,9 @@ export function dog() {
     add(head, new THREE.SphereGeometry(0.036, 14, 12), dark(), [0.24, 0.09, z]);
     add(head, box(0.15, 0.38, 0.07, 0.034), brown, [-0.04, 0.02, z * 2.35], [z * 1.6, 0, 0.12]);
   }
-  add(head, box(0.12, 0.02, 0.1, 0.01), mat(PAINT.red), [0.34, -0.2, 0], [0, 0, -0.3]);
+  const jaw = live("jaw", head, [0.16, -0.12, 0]);
+  add(jaw, caps(0.085, 0.16), pale, [0.13, -0.035, 0], [0, 0, Math.PI / 2]);
+  add(jaw, box(0.24, 0.03, 0.11, 0.014), mat(PAINT.red), [0.15, 0.045, 0]);
   add(g, new THREE.TorusGeometry(0.2, 0.038, 12, 32), mat(PAINT.red), [0.45, 1.18, 0], [Math.PI / 2, 0.45, 0]);
   add(g, cyl(0.065, 0.02, 20), mat(PAINT.marigold), [0.62, 1.03, 0], [0, 0, Math.PI / 2 - 0.4]);
   const tail = live("tail", g, [-0.66, 0.98, 0]);
@@ -602,7 +718,7 @@ export function queue() {
   return base;
 }
 
-export type MachineId = "report" | "queue" | "suv" | "tractor" | "excavator" | "tipper" | "bike" | "tyre" | "dog" | "hatch";
+export type MachineId = "report" | "queue" | "suv" | "tractor" | "excavator" | "tipper" | "bike" | "tyre" | "dog" | "hatch" | "crossover" | "offroader";
 export const BUILD: Record<MachineId, () => THREE.Object3D> = {
   suv: () => suv(),
   tractor,
@@ -612,6 +728,8 @@ export const BUILD: Record<MachineId, () => THREE.Object3D> = {
   tyre,
   dog,
   hatch: () => hatch(),
+  crossover: () => crossover(),
+  offroader: () => offroader(),
   report,
   queue,
 };

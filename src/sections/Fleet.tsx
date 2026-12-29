@@ -5,9 +5,12 @@ import type { MachineId } from "../three/machines";
 import type { Turntable } from "../three/turntable";
 
 const FLEET: { id: MachineId; brand: string; kind: string }[] = [
+  { id: "hatch", brand: "Dongfeng", kind: "Electric hatchbacks" },
   { id: "tractor", brand: "John Deere", kind: "Tractors" },
+  { id: "offroader", brand: "MHero", kind: "Electric off-roaders" },
   { id: "suv", brand: "Mahindra & Mahindra", kind: "SUVs and pickups" },
   { id: "excavator", brand: "TATA Hitachi", kind: "Excavators" },
+  { id: "crossover", brand: "Forthing", kind: "Electric SUVs" },
   { id: "tipper", brand: "HYVA", kind: "Tippers" },
   { id: "bike", brand: "Revolt EV", kind: "Electric motorcycles" },
   { id: "tyre", brand: "BKT Tyres", kind: "Off-highway tyres" },
@@ -25,7 +28,7 @@ function Arrow({ label, flip = false, onClick }: { label: string; flip?: boolean
 
 export function Fleet() {
   const { webgl } = useCapabilities();
-  const [active, setActive] = useState<MachineId>("tractor");
+  const [active, setActive] = useState<MachineId>("offroader");
   const [ready, setReady] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const table = useRef<Turntable>();
@@ -97,17 +100,17 @@ export function Fleet() {
   const current = FLEET.find((f) => f.id === active)!;
 
   return (
-    <section className="field-marigold sect" aria-labelledby="fleet-heading">
-      <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
-        <div>
-          <h2 id="fleet-heading" className="t-2 max-w-[11ch]">
-            Seven brands, one view.
+    <section className="field-marigold sect lg:!py-16" aria-labelledby="fleet-heading">
+      <div className="wrap grid items-center gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+        {/* on phones the stand sits between the intro and the list, so a tap shows its result */}
+        <div className="max-lg:contents">
+          <h2 id="fleet-heading" className="t-2 max-w-[12ch]">
+            Brands I've worked with.
           </h2>
-          <p className="lede mt-5 max-w-[38ch]">
-            A tractor and a motorcycle don't sell the same way. I give them the same templates and definitions, so the
-            whole portfolio can be read side by side.
+          <p className="lede max-w-[38ch] lg:mt-5">
+            From electric hatchbacks to excavators, each one with sales to measure. Pick one and it drives in.
           </p>
-          <div className="mt-8" role="group" aria-label="Choose a brand to see its machine">
+          <div className="max-lg:order-3 lg:mt-6" role="group" aria-label="Choose a brand to see its machine">
             {FLEET.map((f) => (
               <button key={f.id} type="button" className="fleet-item" aria-pressed={active === f.id} onClick={() => pick(f.id)}>
                 <span className="fleet-name">{f.brand}</span>
@@ -115,10 +118,10 @@ export function Fleet() {
               </button>
             ))}
           </div>
-          <p className="mt-4 font-medium">Kaifeng is the seventh.</p>
+          <p className="font-medium max-lg:order-4 lg:mt-4">Also SERES, EGT and Kaifeng.</p>
         </div>
-        <div>
-        <div className="relative aspect-square w-full touch-pan-y select-none lg:aspect-[1/0.92]">
+        <div className="max-lg:order-2">
+        <div className="relative aspect-[1/0.8] w-full touch-pan-y select-none lg:aspect-[1/0.92]">
           {!ready && (
             <Still
               name={active}

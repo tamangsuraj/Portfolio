@@ -20,9 +20,8 @@ export const identity = {
   name: "Suraj Tamang",
   firstName: "Suraj",
   role: "Senior Data Analyst",
-  employer: "MV Dugar",
   tagline:
-    "I turn sales and operations data from seven vehicle and machinery brands into numbers leadership can act on.",
+    "I find what the numbers are really saying, then build the dashboards and automated reports that get them used.",
   location: "Kathmandu, Nepal",
   remote: "Remote available",
   email: "tamangsuraj003@gmail.com",
@@ -51,7 +50,7 @@ export const socials = [
 
 export const about = {
   paragraphs: [
-    "I'm a data analyst in Kathmandu with more than four years across business intelligence, sales analytics and customer operations. At MV Dugar I lead data and reporting for the automotive portfolio across Nepal: seven brands, from tractors to electric motorcycles.",
+    "I'm a data analyst in Kathmandu with more than four years across business intelligence, sales analytics and customer operations. I find out what a business needs to know, pull the data together, and build the dashboards, reports and tools that answer it. I do that full time, and I take on freelance projects alongside.",
     "I started on the phones, handling customer calls, and that still shapes the work. I sit between the business and the engineers: I read the data, agree what each number means, and build the dashboard or the tool myself when that's the fastest route.",
     "Outside company work I design and build software. PawSewa, a pet care platform with six kinds of user, was my final year project. I'd like to take that mix of development, usability evaluation and animal welfare into research on interactive technology for animals.",
   ],
@@ -478,7 +477,7 @@ export const caseStudies: CaseStudy[] = [
     pillar: "data",
     clientWork: true,
     problem:
-      "Enquiry, booking and retail data for five vehicle lines lived in separate places. Leadership could not see where deals were leaking between stages without someone manually assembling it.",
+      "Enquiry, booking and retail data for five vehicle lines lived in separate places. Leadership could not see where deals were dropping off between stages without someone manually assembling it.",
     solution:
       "A full-stack sales intelligence platform built end to end, with role-based logins so the CEO, Sales Head and department heads each land on the view relevant to them, reading live enquiry-to-retail performance.",
     technology: ["React", "Vite", "Supabase", "Vercel", "SQL"],
@@ -708,7 +707,7 @@ export const homeFaqs = [
   {
     question: "Are the restaurant sites in your portfolio real clients?",
     answer:
-      "No — Himalaya & Ember, Solera, Marhaba & Marble, Azure Cove and Sherpa Reserve are self-initiated concept builds for fictional businesses. They exist to demonstrate the patterns I build with: menu structures, booking flows, room listings and product catalogues. The dashboard and reporting work is real, from my roles at MV Dugar and MAW Vriddhi.",
+      "No — Himalaya & Ember, Solera, Marhaba & Marble, Azure Cove and Sherpa Reserve are self-initiated concept builds for fictional businesses. They exist to demonstrate the patterns I build with: menu structures, booking flows, room listings and product catalogues. The dashboard and reporting work is real, from my jobs.",
   },
   {
     question: "Can you help with an existing website or dashboard?",

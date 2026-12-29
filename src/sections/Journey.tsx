@@ -82,15 +82,15 @@ export function Journey() {
             Tamang
           </h1>
           <p className="lede mt-5 max-w-[34ch] font-medium lg:mt-7">
-            {identity.role} at {identity.employer}, Kathmandu. {identity.tagline}
+            {identity.role} in Kathmandu. {identity.tagline}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={identity.resume} download className="btn">
+            <Link to="/contact/" className="btn">
+              Work with me
+            </Link>
+            <a href={identity.resume} download className="btn btn-ghost">
               Download CV
             </a>
-            <Link to="/work/" className="btn btn-ghost">
-              See the work
-            </Link>
           </div>
         </div>
 

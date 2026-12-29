@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { PAINT, add, bake, box, cyl, dog, hatch, live, mat, motorbike, roll, slab, strut, suv, tipper } from "./machines";
+import { CRATES } from "./crates";
+import { PAINT, add, bake, box, cyl, dog, hatch, live, lorry, mat, motorbike, roll, slab, strut, suv, tipper } from "./machines";
 import { light, makeRenderer } from "./stage";
 import { suraj } from "./suraj";
 
@@ -8,7 +9,7 @@ import { suraj } from "./suraj";
  * the visible ones are rendered offscreen and copied to their own 2D canvas,
  * so they scroll with the page like any other element.
  */
-export type ExhibitId = "sales" | "report" | "pets" | "traffic" | "me";
+export type ExhibitId = "sales" | "report" | "pets" | "traffic" | "me" | "truck";
 
 const clamp = THREE.MathUtils.clamp;
 const ease = (rate: number, dt: number) => 1 - Math.exp(-dt * rate);
@@ -95,6 +96,7 @@ export abstract class Exhibit {
     return this.ray.intersectObjects(objects, true)[0]?.object;
   }
   poke(): void {}
+  feed(): void {}
   /** What the pointer is over, in words. */
   read(): string {
     return "";
@@ -314,6 +316,13 @@ function monitor() {
   return bake(g);
 }
 
+function biscuit() {
+  const g = new THREE.Group(), m = mat("#f3cf93", 0.7);
+  add(g, new THREE.CapsuleGeometry(0.085, 0.3, 8, 16), m, [0, 0, 0], [0, 0, Math.PI / 2]);
+  for (const x of [-0.2, 0.2]) for (const y of [-0.075, 0.075]) add(g, new THREE.SphereGeometry(0.11, 18, 14), m, [x, y, 0]);
+  return bake(g);
+}
+
 class Pets extends Exhibit {
   private pup = dog();
   private head: THREE.Object3D;
@@ -322,6 +331,13 @@ class Pets extends Exhibit {
   private hearts: { m: THREE.Mesh; life: number }[] = [];
   private jump = 0;
   private joy = 0;
+  private jaw: THREE.Object3D;
+  private biscuit = biscuit();
+  private from = new THREE.Vector3(3.1, 2.9, 2.6);
+  private crumbs: { m: THREE.Mesh; v: THREE.Vector3; life: number }[] = [];
+  private plate = 0;
+  /** Seconds into the current biscuit; negative when there is none. */
+  private meal = -1;
   constructor(r: THREE.WebGLRenderer, env?: THREE.Texture) {
     super(r, env);
     this.floor.position.y = 0;
@@ -333,7 +349,15 @@ class Pets extends Exhibit {
     this.pup.scale.setScalar(1.25);
     this.head = this.pup.getObjectByName("head")!;
     this.tail = this.pup.getObjectByName("tail")!;
-    this.root.add(this.pup);
+    this.jaw = this.pup.getObjectByName("jaw")!;
+    this.root.add(this.pup, this.biscuit);
+    this.biscuit.visible = false;
+    for (let i = 0; i < 12; i++) {
+      const m = new THREE.Mesh(box(0.07, 0.06, 0.06, 0.02), mat("#f3cf93", 0.8));
+      m.visible = false;
+      this.root.add(m);
+      this.crumbs.push({ m, v: new THREE.Vector3(), life: 0 });
+    }
     const rider = motorbike({ rider: true, crate: PAINT.marigold, color: PAINT.blue });
     rider.scale.setScalar(1.2);
     const wrap = new THREE.Group().add(rider);
@@ -365,15 +389,76 @@ class Pets extends Exhibit {
     this.joy = 2.2;
     this.hearts.forEach((h, i) => (h.life = 1 + i * 0.09));
   }
+  /** Throws a biscuit; extra clicks wait their turn. */
+  feed() {
+    this.plate++;
+  }
+  private mouth() {
+    this.root.updateMatrixWorld(true);
+    return this.root.worldToLocal(this.head.localToWorld(new THREE.Vector3(0.42, -0.15, 0)));
+  }
+  /** Returns how far the head should turn to follow the biscuit, if there is one. */
+  private eat(dt: number) {
+    const CATCH = 0.85, DONE = 2.2;
+    if (this.meal < 0) {
+      if (!this.plate) return void (this.jaw.rotation.z += (0 - this.jaw.rotation.z) * ease(14, dt));
+      this.plate--;
+      this.meal = 0;
+    }
+    const was = this.meal;
+    this.meal += dt;
+    const now = this.meal;
+    if (was < 0.5 && now >= 0.5) this.jump = 1;
+    if (now < CATCH) {
+      const k = now / CATCH, to = this.mouth();
+      const p = this.biscuit.position.lerpVectors(this.from, to, k);
+      p.y += Math.sin(k * Math.PI) * 0.75;
+      this.biscuit.visible = true;
+      this.biscuit.rotation.set(now * 5, now * 3, now * 9);
+      this.biscuit.scale.setScalar(1 - k * 0.25);
+      this.jaw.rotation.z = -0.75 * clamp((k - 0.35) / 0.35, 0, 1);
+      const d = p.clone().sub(this.head.getWorldPosition(new THREE.Vector3()).applyMatrix4(this.root.matrixWorld.clone().invert()));
+      return { yaw: clamp(Math.atan2(-d.z, d.x), -1.2, 0.3), lift: clamp(Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.2, 0.6) };
+    }
+    if (was < CATCH) {
+      this.biscuit.visible = false;
+      const at = this.mouth();
+      this.crumbs.forEach((c, i) => {
+        c.m.position.copy(at);
+        c.v.set((hash(i + 3) - 0.4) * 2.4, 0.8 + hash(i + 13) * 1.8, (hash(i + 23) - 0.4) * 2.4);
+        c.life = 1.1;
+      });
+    }
+    // chewing
+    this.jaw.rotation.z = -0.2 * Math.abs(Math.sin((now - CATCH) * 13));
+    if (now >= DONE) {
+      this.meal = -1;
+      this.joy = 1.6;
+      this.hearts.slice(0, 4).forEach((h, i) => (h.life = 1 + i * 0.12));
+    }
+    return { yaw: -0.85, lift: Math.sin((now - CATCH) * 13) * 0.07 };
+  }
   tick(dt: number, t: number) {
     this.joy = Math.max(0, this.joy - dt);
     this.jump = Math.max(0, this.jump - dt * 1.9);
+    const food = this.eat(dt);
+    for (const c of this.crumbs) {
+      c.life -= dt;
+      c.m.visible = c.life > 0;
+      c.v.y -= dt * 7;
+      c.m.position.addScaledVector(c.v, dt);
+      if (c.m.position.y < 0.03) {
+        c.m.position.y = 0.03;
+        c.v.set(0, 0, 0);
+      }
+      c.m.scale.setScalar(clamp(c.life * 3, 0.01, 1));
+    }
     this.pup.position.y = Math.sin(this.jump * Math.PI) * 0.55;
     this.pup.rotation.z = Math.sin(this.jump * Math.PI * 2) * 0.09;
     const px = this.over ? this.pointer.x : Math.sin(t * 0.5) * 0.35, py = this.over ? this.pointer.y : 0;
     // the head turns to the cursor, within what a neck allows
-    this.head.rotation.y += (clamp(-0.85 - px * 0.75, -1.35, 0.2) - this.head.rotation.y) * ease(7, dt);
-    this.head.rotation.z += (clamp(py * 0.45, -0.35, 0.4) - this.head.rotation.z) * ease(7, dt);
+    this.head.rotation.y += ((food ? food.yaw : clamp(-0.85 - px * 0.75, -1.35, 0.2)) - this.head.rotation.y) * ease(food ? 14 : 7, dt);
+    this.head.rotation.z += ((food ? food.lift : clamp(py * 0.45, -0.35, 0.4)) - this.head.rotation.z) * ease(food ? 16 : 7, dt);
     this.head.rotation.x = Math.sin(t * 0.9) * 0.05 + (this.joy > 0 ? Math.sin(t * 7) * 0.12 : 0);
     this.tail.rotation.x = Math.sin(t * (this.joy > 0 ? 26 : 8)) * (this.joy > 0 ? 0.75 : 0.35);
     for (const p of this.props) {
@@ -547,7 +632,11 @@ export class Me extends Exhibit {
     this.baseYaw = -0.2;
     this.root.add(this.body);
   }
-  set() {}
+  private nod = 0;
+  /** Nods when he answers something. */
+  set() {
+    this.nod = 1;
+  }
   /** Lifts the sunglasses for a moment. */
   poke() {
     this.hold = 2.4;
@@ -563,14 +652,79 @@ export class Me extends Exhibit {
     const px = this.over ? this.pointer.x : Math.sin(t * 0.55) * 0.3, py = this.over ? this.pointer.y - 0.25 : 0;
     this.head.rotation.y += (clamp(0.15 + px * 0.6, -0.6, 0.75) - this.head.rotation.y) * ease(6, dt);
     this.head.rotation.x += (clamp(-py * 0.3, -0.25, 0.3) - this.head.rotation.x) * ease(6, dt);
+    this.nod = Math.max(0, this.nod - dt * 1.5);
     this.head.rotation.z = Math.sin(t * 0.8) * 0.02;
+    this.head.position.y = 3.12 - Math.abs(Math.sin(this.nod * Math.PI * 2)) * 0.07;
     this.body.scale.y = 1 + Math.sin(t * 1.7) * 0.004;
+  }
+}
+
+/* ----------------------------------------------------- services truck */
+
+class Truck extends Exhibit {
+  private rig = new THREE.Group();
+  private crates: { m: THREE.Object3D; x: Spring; y: Spring; z: Spring; k: Spring }[] = [];
+  private order: number[] = [];
+  private sag = new Spring(0, 0, 170, 9);
+  constructor(r: THREE.WebGLRenderer, env?: THREE.Texture) {
+    super(r, env);
+    this.floor.position.y = 0;
+    this.reach = { w: 2.65, h: 1.75 };
+    this.look.set(0, 1.15, 0);
+    this.baseYaw = -0.55;
+    this.pitch = 0.36;
+    this.rig.add(lorry());
+    this.root.add(this.rig);
+    CRATES.forEach((c) => {
+      const g = new THREE.Group();
+      add(g, box(0.56, 0.68, 0.54, 0.05), mat(c, 0.55), [0, 0.34, 0]);
+      for (const y of [0.12, 0.56]) add(g, box(0.58, 0.06, 0.56, 0.02), mat(PAINT.white, 0.6), [0, y, 0]);
+      const m = cast(bake(g));
+      m.visible = false;
+      this.rig.add(m);
+      this.crates.push({ m, x: new Spring(0), y: new Spring(4, 4, 120, 15), z: new Spring(0), k: new Spring(0, 0, 160, 18) });
+    });
+  }
+  /** Bit i of the mask is crate i. */
+  set(mask: number) {
+    const has = (i: number) => (mask >> i) & 1;
+    const fresh = this.crates.map((_, i) => i).filter((i) => has(i) && !this.order.includes(i));
+    this.order = [...this.order.filter(has), ...fresh];
+    this.crates.forEach((c, i) => {
+      const n = this.order.indexOf(i);
+      c.k.to = n < 0 ? 0 : 1;
+      if (n < 0) return;
+      // two abreast, four long, then a second layer
+      const x = 0.48 - (Math.floor(n / 2) % 4) * 0.64, z = n % 2 ? -0.29 : 0.29, y = 0.76 + Math.floor(n / 8) * 0.69;
+      if (fresh.includes(i)) {
+        c.x.x = x;
+        c.z.x = z;
+        c.y.x = 3.4;
+        c.y.v = 0;
+        c.k.x = 0.6;
+      }
+      c.x.to = x;
+      c.y.to = y;
+      c.z.to = z;
+    });
+    if (fresh.length) this.sag.v = -0.9;
+  }
+  tick(dt: number, t: number) {
+    for (const c of this.crates) {
+      const k = Math.max(0.001, c.k.step(dt));
+      c.m.position.set(c.x.step(dt), c.y.step(dt), c.z.step(dt));
+      c.m.scale.setScalar(k);
+      c.m.visible = k > 0.03;
+    }
+    this.rig.position.y = clamp(this.sag.step(dt), -0.05, 0.05);
+    this.rig.rotation.z = this.sag.x * 0.12;
+    this.yaw.to = Math.sin(t * 0.35) * 0.22;
   }
 }
 
 /* -------------------------------------------------------- the engine */
 
-const MAKE = { sales: Sales, report: Report, pets: Pets, traffic: Traffic, me: Me };
+const MAKE = { sales: Sales, report: Report, pets: Pets, traffic: Traffic, me: Me, truck: Truck };
 
 interface Slot {
   ex?: Exhibit;
@@ -654,6 +808,9 @@ export class Exhibits {
   }
   poke(id: ExhibitId) {
     this.slots.get(id)?.ex?.poke();
+  }
+  feed(id: ExhibitId) {
+    this.slots.get(id)?.ex?.feed();
   }
   private draw(s: Slot, dt: number) {
     const ex = s.ex!;
