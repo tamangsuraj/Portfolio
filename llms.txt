@@ -1,14 +1,14 @@
 # Suraj Tamang
 
-> Senior data analyst at MV Dugar in Kathmandu, Nepal. Builds sales dashboards,
-> SQL data models and automated reporting for seven automotive brands, and
+> Senior data analyst in Kathmandu, Nepal, available for freelance projects.
+> Builds sales dashboards, SQL data models and automated reporting, and
 > develops websites for restaurants, hotels and small businesses across Nepal.
 
 ## Identity
 
 - Name: Suraj Tamang
 - Location: Kathmandu, Bagmati Province, Nepal
-- Role: Senior Data Analyst, MV Dugar; freelance web developer
+- Role: Senior Data Analyst; freelance data and web work
 - Education: BSc (Hons) Computer Science, First Class Honours, University of Wolverhampton
   at Herald College Kathmandu (2026)
 - CV: https://www.suraj-tamang.com.np/Suraj_Tamang_CV.pdf
