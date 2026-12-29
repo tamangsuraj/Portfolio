@@ -1,0 +1,19 @@
+{
+  "name": "Suraj Tamang, Senior Data Analyst",
+  "short_name": "Suraj Tamang",
+  "description": "Senior data analyst in Kathmandu. Dashboards, automated reporting and websites.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#a9cdeb",
+  "theme_color": "#a9cdeb",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
