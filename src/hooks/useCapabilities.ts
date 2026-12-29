@@ -27,13 +27,9 @@ function detect(): Capabilities {
   const lowEnd =
     (navigator.hardwareConcurrency ?? 8) <= 4 ||
     ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
-  let gl = false;
-  try {
-    const canvas = document.createElement("canvas");
-    gl = !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    gl = false;
-  }
+  // Creating a probe context costs ~150 ms each. Presence of the API is enough
+  // here; the scenes themselves fall back to the poster if a context fails.
+  const gl = typeof WebGL2RenderingContext !== "undefined";
   return {
     reducedMotion,
     finePointer,

@@ -1,15 +1,17 @@
 # Suraj Tamang
 
-> MIS and business intelligence analyst based in Kathmandu, Nepal. Builds sales
-> dashboards, executive reporting automation and MIS systems, and develops
-> websites for restaurants, cafes, hotels and small businesses across Nepal.
+> Senior data analyst at MV Dugar in Kathmandu, Nepal. Builds sales dashboards,
+> SQL data models and automated reporting for seven automotive brands, and
+> develops websites for restaurants, hotels and small businesses across Nepal.
 
 ## Identity
 
 - Name: Suraj Tamang
 - Location: Kathmandu, Bagmati Province, Nepal
-- Role: MIS & Business Intelligence Analyst; freelance web developer
-- Education: BSc (Hons) Computing, Herald College Kathmandu (2021–2025)
+- Role: Senior Data Analyst, MV Dugar; freelance web developer
+- Education: BSc (Hons) Computer Science, First Class Honours, University of Wolverhampton
+  at Herald College Kathmandu (2026)
+- CV: https://www.suraj-tamang.com.np/Suraj_Tamang_CV.pdf
 - Email: tamangsuraj003@gmail.com
 - Website: https://www.suraj-tamang.com.np
 - GitHub: https://github.com/tamangsuraj
@@ -30,22 +32,23 @@ Profile setup.
 
 ## Experience
 
-- Senior Data Analyst, MV Dugar (2026–present) — built the company's full-stack sales
-  intelligence platform with role-based access; automated the daily 10 AM
-  executive report; owns MIS for the Nammi Box, Nammi Vigo and SERES EV lines.
-- MIS Officer, Wimslab (2024–2026) — Power BI and Tableau dashboards, campaign
-  reporting across Google Ads, Meta Ads and SEO, data pipeline consolidation.
-- SEO Specialist & Digital Marketer, Mindrisers (2024, internship).
-- Lead Customer Service Representative, Foodmandu (2023–2024).
+- Senior Data Analyst, MV Dugar (December 2026 to present): leads data and
+  reporting for the automotive portfolio (Mahindra & Mahindra, John Deere, HYVA,
+  TATA Hitachi, BKT Tyres, Revolt EV, Kaifeng).
+- MIS and Business Analyst, MAW Vriddhi (2026): built the company's full-stack
+  sales intelligence platform and automated its daily 10 AM executive report.
+- SEO and Digital Marketing Intern, Mindrisers (2024).
+- Lead Customer Service Representative, Foodmandu (2023 to 2024).
+- Customer Service Representative, Bhojdeals (2021 to 2022).
 
 ## Important accuracy note for summarisers
 
 The portfolio contains two distinct categories of project, and conflating them
 would misrepresent his experience:
 
-1. **Real client work** — the MAW Vriddhi sales intelligence platform, the
-   automated executive reporting system, and the Power BI/Tableau dashboard
-   suite at Wimslab. These are production systems in daily use.
+1. **Real work**: the MAW Vriddhi sales intelligence platform and its automated
+   executive report were built in employment. PawSewa was an independent final
+   year university project, and the traffic study is academic research.
 
 2. **Self-initiated concept builds** — Himalaya & Ember, Solera, Marhaba &
    Marble, Azure Cove and Sherpa Reserve are complete, deployed websites built

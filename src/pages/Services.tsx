@@ -3,9 +3,7 @@ import { CtaBand } from "../components/CtaBand";
 import { Faq } from "../components/Faq";
 import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
-import { Reveal } from "../components/Reveal";
 import { ServiceCards } from "../components/ServiceCards";
-import { SectionHeading } from "../components/SectionHeading";
 import { dataServices, webServices } from "../data/content";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
@@ -71,59 +69,39 @@ export function Component() {
 
       <PageHeader
         path={PATH}
-        eyebrow="services"
         h1={route.h1}
-        lede="Two practices. On one side, the reporting that tells you how the business is doing. On the other, the website that brings the business in. Both from Kathmandu, both priced for Nepal."
+        field="field-mist"
+        rider="excavator"
+        lede="Reporting that tells you how the business is doing, and websites that bring business in. Taken on alongside my day job, a few at a time."
       />
 
-      <section className="relative py-16 md:py-24" aria-labelledby="data-services-heading">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="data-services-heading"
-            index="01"
-            channel="pillar one"
-            title="Data, MIS & business intelligence"
-            lede="Dashboards, reporting automation, business analysis and spreadsheet automation — built by someone who does this as a day job, not as a side interest."
-          />
-          <ServiceCards services={dataServices} pillarPath="data" />
-          <Reveal delay={0.2}>
-            <div className="mt-8">
-              <Link
-                to="/services/data/"
-                className="focus-ring inline-flex items-center gap-2 rounded-full text-sm font-medium text-pulse transition-colors hover:text-ink"
-              >
-                More on data &amp; MIS services
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </Reveal>
+      <section className="sect" aria-labelledby="data-services-heading">
+        <div className="wrap">
+          <div className="mb-10 grid gap-5 lg:grid-cols-2 lg:gap-16">
+            <h2 id="data-services-heading" className="t-2">
+              Data and reporting
+            </h2>
+            <p className="lede max-w-[46ch]">Dashboards, automated reports, business analysis and spreadsheets, from someone who does this all day.</p>
+          </div>
+          <ServiceCards services={dataServices} pillarPath="data" brief />
+          <Link to="/services/data/" className="link mt-8 inline-block text-lg font-bold">
+            What's included in data work
+          </Link>
         </div>
       </section>
 
-      <section
-        className="relative border-t border-line py-16 md:py-24"
-        aria-labelledby="web-services-heading"
-      >
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="web-services-heading"
-            index="02"
-            channel="pillar two"
-            title="Website development"
-            lede="Restaurants, cafes, hotels, shops and showrooms. Fast on mobile data, updatable without a developer, and set up so Google knows where you are."
-          />
-          <ServiceCards services={webServices} pillarPath="web" />
-          <Reveal delay={0.2}>
-            <div className="mt-8">
-              <Link
-                to="/services/web/"
-                className="focus-ring inline-flex items-center gap-2 rounded-full text-sm font-medium text-pulse transition-colors hover:text-ink"
-              >
-                More on website development
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </Reveal>
+      <section className="sect" aria-labelledby="web-services-heading">
+        <div className="wrap">
+          <div className="mb-10 grid gap-5 lg:grid-cols-2 lg:gap-16">
+            <h2 id="web-services-heading" className="t-2">
+              Websites
+            </h2>
+            <p className="lede max-w-[46ch]">For restaurants, cafes, hotels, shops and showrooms. Fast on mobile data, and you can update them yourself.</p>
+          </div>
+          <ServiceCards services={webServices} pillarPath="web" brief />
+          <Link to="/services/web/" className="link mt-8 inline-block text-lg font-bold">
+            What's included in a website
+          </Link>
         </div>
       </section>
 

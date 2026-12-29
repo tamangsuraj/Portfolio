@@ -136,7 +136,7 @@ function main() {
 
     /* ---- images need alt text ---- */
     for (const img of html.match(/<img[^>]*>/g) ?? []) {
-      if (!/\balt=/.test(img)) fail(page, `<img> without alt: ${img.slice(0, 90)}`);
+      if (!/\salt(?=[\s=>])/.test(img)) fail(page, `<img> without alt: ${img.slice(0, 90)}`);
     }
 
     /* ---- robots ---- */

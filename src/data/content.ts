@@ -19,19 +19,15 @@
 export const identity = {
   name: "Suraj Tamang",
   firstName: "Suraj",
-  roles: [
-    "MIS & Business Intelligence",
-    "Business Analyst",
-    "Dashboard Developer",
-    "Website Developer",
-  ],
+  role: "Senior Data Analyst",
+  employer: "MV Dugar",
   tagline:
-    "I turn messy operational data into dashboards leadership acts on — and build fast, findable websites for the businesses behind that data.",
+    "I turn sales and operations data from seven vehicle and machinery brands into numbers leadership can act on.",
   location: "Kathmandu, Nepal",
   remote: "Remote available",
   email: "tamangsuraj003@gmail.com",
   phone: "+977 9761667516",
-  resume: "/Resume.pdf",
+  resume: "/Suraj_Tamang_CV.pdf",
   // FormSubmit delivers straight to the inbox below — no backend, no account.
   // Swap the address for the masked token from the activation email to keep it
   // out of the page source: https://formsubmit.co/ajax/<token>
@@ -55,20 +51,39 @@ export const socials = [
 
 export const about = {
   paragraphs: [
-    "I'm an MIS and business intelligence analyst in Kathmandu. My day job is turning operational data into something a leadership team can decide from — sales funnels, executive reporting, the numbers that say where a business is actually heading rather than where it hoped to be.",
-    "I sit between the business and the engineers. I read the data, write the requirements, and build the reporting myself when that's the fastest route. Doing both sides is the point: a report designed by someone who has never had to answer for the number is usually the wrong report.",
-    "The web work grew out of the same instinct. A lot of small businesses in Nepal — restaurants especially — are invisible online, or stuck with a site that loads in eight seconds on mobile data and can't be updated without paying someone. Those are solvable problems, and the same eye for what a business actually needs applies.",
-  ],
-  domains: [
-    { label: "Business Intelligence", detail: "Power BI · Tableau" },
-    { label: "Sales Analytics", detail: "Funnels · Market Share" },
-    { label: "Data Engineering", detail: "SQL · ETL" },
-    { label: "Web Development", detail: "React · Supabase" },
+    "I'm a data analyst in Kathmandu with more than four years across business intelligence, sales analytics and customer operations. At MV Dugar I lead data and reporting for the automotive portfolio across Nepal: seven brands, from tractors to electric motorcycles.",
+    "I started on the phones, handling customer calls, and that still shapes the work. I sit between the business and the engineers: I read the data, agree what each number means, and build the dashboard or the tool myself when that's the fastest route.",
+    "Outside company work I design and build software. PawSewa, a pet care platform with six kinds of user, was my final year project. I'd like to take that mix of development, usability evaluation and animal welfare into research on interactive technology for animals.",
   ],
   education: [
-    { degree: "BSc (Hons) Computing", school: "Herald College Kathmandu", period: "2021 – 2025" },
-    { degree: "Digital Marketing", school: "Mindrisers Institute", period: "2024" },
-    { degree: "Science Stream · GPA 3.25", school: "Herald Secondary School", period: "2022" },
+    {
+      degree: "BSc (Hons) Computer Science, First Class",
+      school: "University of Wolverhampton, at Herald College Kathmandu",
+      period: "2026",
+    },
+    { degree: "Digital marketing certification", school: "Mindrisers Institute of Technology", period: "2024" },
+    { degree: "Science stream, GPA 3.25", school: "Herald Secondary School, Basundhara", period: "2022" },
+  ],
+  research: [
+    {
+      title: "Weather-integrated traffic and passenger flow prediction",
+      detail:
+        "Reviewed four 2025 studies on deep learning and big-data traffic governance, and built a PySpark pipeline on 48,204 hourly traffic records. Gradient boosted trees did best (R² 0.95). Co-authored with Ayush Neupane.",
+    },
+    {
+      title: "How Counter-Strike bots learn to move like people",
+      detail:
+        "Imitation learning, deep reinforcement learning and transformer movement models, and how Turing-style tests judge them. 2026.",
+    },
+    {
+      title: "Augmented and virtual reality in anatomy teaching",
+      detail: "The evidence for immersive tools against dissection and conventional 3D visualisation. 2024.",
+    },
+    {
+      title: "Usability of Foodmandu and Khalti",
+      detail:
+        "Two everyday Nepali apps measured against Shneiderman's golden rules and Nielsen's heuristics: where error recovery, control and feedback fall short. 2025.",
+    },
   ],
 };
 
@@ -118,36 +133,36 @@ export const experience: Experience[] = [
   {
     role: "Senior Data Analyst",
     company: "MV Dugar",
-    period: "2026 – Present",
+    period: "Dec 2026 – Present",
     status: "running",
     points: [
-      "Act as the company's de facto BI developer — designed and built the full-stack sales intelligence platform with role-based access for the CEO, Sales Head, and HODs.",
-      "Automated the 10 AM executive email report, replacing manual daily compilation with metrics and flagged priority areas.",
-      "Own end-to-end MIS for the Nammi Box, Nammi Vigo, and SERES EV lines, tracking the journey from enquiry through booking to retail.",
-      "Diagnose funnel drop-off and translate it into growth plans that moved lead-to-booking and booking-to-retail ratios.",
+      "Lead data analysis and reporting for the automotive division across Nepal: Mahindra & Mahindra, John Deere, HYVA, TATA Hitachi, BKT Tyres, Revolt EV and Kaifeng.",
+      "Design and maintain dashboards that track sales, targets and brand and region performance, giving the Executive Director a single view of the whole portfolio.",
+      "Automate daily, weekly and monthly reports for each brand, with email alerts that flag what needs attention that day.",
+      "Write the SQL and data models that bring sales and operations data from many locations into one validated reporting layer.",
+      "Standardise templates across all seven brands so their figures can be compared side by side.",
     ],
   },
   {
-    role: "MIS Officer",
-    company: "Wimslab",
-    period: "2024 – 2026",
+    role: "MIS and Business Analyst",
+    company: "MAW Vriddhi",
+    period: "2026 – Dec 2026",
     status: "complete",
     points: [
-      "Built interactive Power BI and Tableau dashboards giving management real-time visibility into operational KPIs.",
-      "Tracked campaign performance across Google Ads, Meta Ads, and SEO with daily, weekly, and monthly reporting.",
-      "Built data pipelines consolidating internal systems, improving accuracy and cutting manual reporting effort.",
-      "Standardized data collection processes and reporting templates across the business.",
+      "Designed and built the company's full-stack sales intelligence platform, with role-based login for the Sales Head, CEO and department heads.",
+      "Oversaw MIS for the Nammi Box, Nammi Vigo, SERES, Forthing and EGT lines, following each customer from enquiry through booking to retail.",
+      "Automated the daily 10 AM leadership email, replacing a report that was compiled by hand.",
+      "Found where buyers dropped out of the funnel and presented improvement plans that contributed to better booking and retail ratios.",
     ],
   },
   {
-    role: "SEO Specialist & Digital Marketer",
-    company: "Mindrisers · Internship",
+    role: "SEO and Digital Marketing Intern",
+    company: "Mindrisers",
     period: "2024",
     status: "complete",
     points: [
-      "Achieved top Google ranking for the 'Flutter Course' keyword within 5 days of blog publication.",
-      "Developed interactive themes and content strategy that lifted engagement and organic traffic.",
-      "Secured the internship before completing the course, and mentored junior peers throughout.",
+      "Reached a top Google ranking for \"Flutter Course\" within five days of publishing.",
+      "Built website themes and content strategies that improved engagement and organic traffic.",
     ],
   },
   {
@@ -156,10 +171,9 @@ export const experience: Experience[] = [
     period: "2023 – 2024",
     status: "complete",
     points: [
-      "Handled 200+ customer interactions daily across calls, chats, and email, consistently beating resolution targets.",
-      "Used data analysis and Excel to find process inefficiencies, lifting customer satisfaction scores.",
-      "Transformed the QA evaluation strategy with data-backed performance metrics.",
-      "Mentored and guided a team, fostering a collaborative, high-performing environment.",
+      "Managed 200+ customer interactions a day across calls, chat and email, and beat satisfaction and resolution targets.",
+      "Used Excel analysis to redesign how service quality was evaluated.",
+      "Mentored and guided a team of representatives.",
     ],
   },
   {
@@ -167,11 +181,7 @@ export const experience: Experience[] = [
     company: "Bhojdeals",
     period: "2021 – 2022",
     status: "complete",
-    points: [
-      "Resolved complex customer inquiries and complaints with timely, positive resolutions.",
-      "Supported the team lead in managing and motivating a group of representatives.",
-      "De-escalated challenging situations with empathy and professionalism.",
-    ],
+    points: ["Resolved complex customer enquiries and complaints, and kept the customers."],
   },
 ];
 
@@ -432,8 +442,8 @@ export interface CaseStudy {
   category: string;
   pillar: Pillar;
   /**
-   * True only for work done for a real organisation. Everything else renders
-   * with a visible "Concept build" label — see the honesty note at the top.
+   * True only for work done for a real organisation. Study projects
+   * and concept builds are false and say what they are in their copy.
    */
   clientWork: boolean;
   /** Fictional-business design studies get this short qualifier in the UI. */
@@ -444,34 +454,49 @@ export interface CaseStudy {
   /** What the build demonstrates. For concept work this replaces "results". */
   outcome: string;
   metrics: { label: string; value: string }[];
-  diagram: "platform" | "flow" | "trend";
+  /**
+   * Headline numbers for the Result column. Only figures that are true and
+   * already stated elsewhere in this file belong here — counts, schedules,
+   * coverage. When a real before/after measurement exists (hours saved,
+   * conversion lift), add it as another entry and it will be set in the same
+   * large numerals.
+   */
+  figures?: { value: string; label: string }[];
+  /** 3D still shown with the project (scripts/render-stills.mjs). */
+  model?: "hatch" | "report" | "dog" | "queue";
+  linkLabel?: string;
   href?: string;
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     id: "maw-vriddhi-sales-intelligence",
-    title: "Sales Intelligence Platform — MAW Vriddhi",
-    category: "ERP · Platform",
+    title: "MAW Vriddhi sales platform",
+    category: "Sales intelligence",
     pillar: "data",
     clientWork: true,
     problem:
-      "Enquiry, booking and retail data for three vehicle lines lived in separate places. Leadership could not see where deals were leaking between stages without someone manually assembling it.",
+      "Enquiry, booking and retail data for five vehicle lines lived in separate places. Leadership could not see where deals were leaking between stages without someone manually assembling it.",
     solution:
       "A full-stack sales intelligence platform built end to end, with role-based logins so the CEO, Sales Head and department heads each land on the view relevant to them, reading live enquiry-to-retail performance.",
     technology: ["React", "Vite", "Supabase", "Vercel", "SQL"],
     outcome:
-      "Became the system leadership opens each morning, and the basis for diagnosing funnel drop-off across the Nammi Box, Nammi Vigo and SERES EV lines.",
+      "Became the system leadership opens each morning, and the basis for diagnosing funnel drop-off across all five vehicle lines.",
     metrics: [
       { label: "access", value: "role-based" },
       { label: "coverage", value: "enquiry → retail" },
     ],
-    diagram: "platform",
+    figures: [
+      { value: "5", label: "vehicle lines: Nammi Box, Nammi Vigo, SERES, Forthing, EGT" },
+      { value: "3", label: "stages: enquiry, booking, retail" },
+    ],
+    model: "hatch",
+    linkLabel: "Open the platform",
     href: "https://maw-vriddhi-sales.vercel.app",
   },
   {
     id: "automated-executive-reporting",
-    title: "Automated Executive Reporting",
+    title: "The 10 AM report",
     category: "Automation",
     pillar: "data",
     clientWork: true,
@@ -486,26 +511,52 @@ export const caseStudies: CaseStudy[] = [
       { label: "delivery", value: "daily · 10:00" },
       { label: "manual work", value: "eliminated" },
     ],
-    diagram: "flow",
+    figures: [
+      { value: "10 AM", label: "in leadership inboxes, every day" },
+      { value: "0", label: "reports compiled by hand" },
+    ],
+    model: "report",
   },
   {
-    id: "marketing-ops-dashboards",
-    title: "Marketing & Ops Dashboard Suite",
-    category: "Analytics",
+    id: "pawsewa",
+    title: "PawSewa",
+    category: "Pet care platform",
     pillar: "data",
-    clientWork: true,
+    clientWork: false,
     problem:
-      "Campaign performance sat in Google Ads, Meta Ads and search consoles while operational KPIs sat elsewhere. No single place showed how spend related to outcomes.",
+      "In the Kathmandu Valley, finding a vet, keeping health records and buying pet supplies are separate errands with separate people.",
     solution:
-      "Power BI and Tableau dashboards consolidating paid, organic and internal operational data into one management view, on a daily and monthly reporting cadence.",
-    technology: ["Power BI", "Tableau", "SQL"],
+      "One platform for six roles, from pet owners and vets to delivery riders. Two Flutter apps, a Next.js site and admin dashboard, and a Node.js and MongoDB backend, with at-home vet booking, digital pet IDs, vaccination reminders and live chat.",
+    technology: ["Flutter", "Next.js", "Node.js", "MongoDB", "Socket.io"],
     outcome:
-      "One place for management to read the business, with standardised reporting templates adopted across the company.",
-    metrics: [
-      { label: "cadence", value: "daily · monthly" },
-      { label: "sources", value: "ads · seo · internal" },
+      "Final year project, built alone over eight sprints with 75 documented test cases and load tests. A separate usability study led to a redesigned cart, navigation and booking flow.",
+    metrics: [],
+    figures: [
+      { value: "6", label: "user roles on one platform" },
+      { value: "75", label: "documented test cases" },
     ],
-    diagram: "trend",
+    model: "dog",
+    href: "https://github.com/tamangsuraj/PawSewa---The-best-pet-care-app",
+    linkLabel: "See the code on GitHub",
+  },
+  {
+    id: "traffic-prediction",
+    title: "Predicting traffic from the weather",
+    category: "Research",
+    pillar: "data",
+    clientWork: false,
+    problem:
+      "Weather changes how many people travel and when. How well can hourly traffic be predicted once it is part of the model?",
+    solution:
+      "A review of four 2025 studies on deep learning for traffic, paired with an end-to-end PySpark pipeline trained on hourly records. Co-authored with Ayush Neupane.",
+    technology: ["Python", "PySpark", "Gradient boosted trees"],
+    outcome: "Gradient boosted trees performed best, explaining 95% of the variation in hourly traffic (RMSE 440).",
+    metrics: [],
+    figures: [
+      { value: "48,204", label: "hourly traffic records" },
+      { value: "0.95", label: "R² for the best model" },
+    ],
+    model: "queue",
   },
   {
     id: "himalaya-ember",
@@ -513,7 +564,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Restaurant",
     pillar: "web",
     clientWork: false,
-    conceptNote: "Concept build — fictional restaurant, self-initiated design study.",
+    conceptNote: "Concept build: fictional restaurant, self-initiated design study.",
     problem:
       "Fine-dining restaurants in Kathmandu are usually represented online by a Facebook page and a photographed menu. The design question: what would a site look like that matched the room?",
     solution:
@@ -525,7 +576,6 @@ export const caseStudies: CaseStudy[] = [
       { label: "type", value: "concept build" },
       { label: "pattern", value: "menu · booking" },
     ],
-    diagram: "platform",
     href: "https://himalaya-ember.vercel.app",
   },
   {
@@ -534,7 +584,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Restaurant",
     pillar: "web",
     clientWork: false,
-    conceptNote: "Concept build — fictional bodega in Jerez, self-initiated design study.",
+    conceptNote: "Concept build: fictional bodega in Jerez, self-initiated design study.",
     problem:
       "How do you build a restaurant site around an idea rather than a photo gallery — when the concept itself (solera-method sherry ageing) is the thing worth explaining?",
     solution:
@@ -546,7 +596,6 @@ export const caseStudies: CaseStudy[] = [
       { label: "type", value: "concept build" },
       { label: "focus", value: "narrative design" },
     ],
-    diagram: "flow",
     href: "https://solera-zeta.vercel.app",
   },
   {
@@ -555,7 +604,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Restaurant",
     pillar: "web",
     clientWork: false,
-    conceptNote: "Concept build — fictional restaurant in Doha, self-initiated design study.",
+    conceptNote: "Concept build: fictional restaurant in Doha, self-initiated design study.",
     problem:
       "A modern Arabic dining concept needed a visual language that read as contemporary without discarding the traditional references the cuisine sits on.",
     solution:
@@ -567,7 +616,6 @@ export const caseStudies: CaseStudy[] = [
       { label: "type", value: "concept build" },
       { label: "focus", value: "brand adaptation" },
     ],
-    diagram: "platform",
     href: "https://marhaba-marblesss.vercel.app",
   },
   {
@@ -576,7 +624,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Hotel & Resort",
     pillar: "web",
     clientWork: false,
-    conceptNote: "Concept build — fictional resort, self-initiated design study.",
+    conceptNote: "Concept build: fictional resort, self-initiated design study.",
     problem:
       "Resort sites have to sell rooms that differ in meaningful ways, and most reduce them to a price list. How do you make four villa types feel genuinely distinct?",
     solution:
@@ -588,7 +636,6 @@ export const caseStudies: CaseStudy[] = [
       { label: "type", value: "concept build" },
       { label: "pattern", value: "rooms · enquiry" },
     ],
-    diagram: "platform",
     href: "https://azure-cove-one.vercel.app",
   },
   {
@@ -597,7 +644,7 @@ export const caseStudies: CaseStudy[] = [
     category: "E-commerce",
     pillar: "web",
     clientWork: false,
-    conceptNote: "Concept build — demo storefront, no real orders are processed.",
+    conceptNote: "Concept build: demo storefront, no real orders are processed.",
     problem:
       "A single-product Nepali export needs to explain an unfamiliar item to an overseas buyer and take payment, without the overhead of a full store.",
     solution:
@@ -609,7 +656,6 @@ export const caseStudies: CaseStudy[] = [
       { label: "type", value: "concept build" },
       { label: "focus", value: "single-product commerce" },
     ],
-    diagram: "trend",
     href: "https://sherpareserve.vercel.app",
   },
 ];
@@ -621,33 +667,11 @@ export const webCaseStudies = caseStudies.filter((c) => c.pillar === "web");
  * Skills
  * ------------------------------------------------------------------ */
 
-export interface Skill {
-  name: string;
-  level: number;
-  category: string;
-}
-
-export const skills: Skill[] = [
-  { name: "Power BI", level: 92, category: "BI & Dashboards" },
-  { name: "Excel (Advanced)", level: 90, category: "Analysis" },
-  { name: "SQL", level: 88, category: "Data & Analytics" },
-  { name: "Dashboard Design", level: 86, category: "Data Visualization" },
-  { name: "Tableau", level: 84, category: "BI & Dashboards" },
-  { name: "Funnel Analysis", level: 84, category: "Sales Analytics" },
-  { name: "React & Web Development", level: 80, category: "Software" },
-  { name: "Technical SEO", level: 78, category: "Web" },
-  { name: "Python", level: 78, category: "Programming" },
-];
-
-export const orbitTools = [
-  "Power BI",
-  "Tableau",
-  "SQL",
-  "Excel",
-  "Python",
-  "React",
-  "Supabase",
-  "JavaScript",
+export const skills = [
+  { group: "Analysis", items: ["SQL", "Advanced Excel", "Python", "PySpark", "Data modelling", "Funnel and conversion analysis", "Market share analysis"] },
+  { group: "Reporting", items: ["Dashboard design", "Tableau", "Power BI", "KPI reporting", "Automated email reports"] },
+  { group: "Building", items: ["React", "Next.js", "TypeScript", "Node.js", "Flutter", "Supabase", "MongoDB", "Docker"] },
+  { group: "Evaluating", items: ["Usability testing", "Heuristic evaluation", "Personas", "Wireframes and prototypes", "Accessibility review"] },
 ];
 
 /* ------------------------------------------------------------------ *
@@ -658,7 +682,7 @@ export const homeFaqs = [
   {
     question: "What exactly do you do?",
     answer:
-      "Two related things. On the data side: business intelligence dashboards, MIS reporting, business analysis, and Excel or Google Sheets automation. On the web side: websites for restaurants, cafes, hotels and small businesses. Both come down to the same skill — working out what a business actually needs to see or say, and building the smallest thing that does it.",
+      "Two related things. On the data side: dashboards, automated reporting, SQL data models, business analysis, and Excel or Google Sheets automation. On the web side: websites for restaurants, cafes, hotels and small businesses. Both come down to the same skill — working out what a business actually needs to see or say, and building the smallest thing that does it.",
   },
   {
     question: "Where are you based, and do you work remotely?",
@@ -678,7 +702,7 @@ export const homeFaqs = [
   {
     question: "Are the restaurant sites in your portfolio real clients?",
     answer:
-      "No — Himalaya & Ember, Solera, Marhaba & Marble, Azure Cove and Sherpa Reserve are self-initiated concept builds for fictional businesses. They exist to demonstrate the patterns I build with: menu structures, booking flows, room listings and product catalogues. The dashboard and reporting work is real, from my roles at MV Dugar and Wimslab.",
+      "No — Himalaya & Ember, Solera, Marhaba & Marble, Azure Cove and Sherpa Reserve are self-initiated concept builds for fictional businesses. They exist to demonstrate the patterns I build with: menu structures, booking flows, room listings and product catalogues. The dashboard and reporting work is real, from my roles at MV Dugar and MAW Vriddhi.",
   },
   {
     question: "Can you help with an existing website or dashboard?",
@@ -686,12 +710,3 @@ export const homeFaqs = [
       "Often that's the better option. If what you have mostly works, fixing speed, mobile layout, search visibility or a broken data refresh is usually cheaper and faster than a rebuild. I'll tell you honestly which situation you're in.",
   },
 ];
-
-export const sections = [
-  { id: "hero", label: "boot" },
-  { id: "about", label: "system" },
-  { id: "experience", label: "career" },
-  { id: "projects", label: "projects" },
-  { id: "skills", label: "stack" },
-  { id: "contact", label: "connect" },
-] as const;

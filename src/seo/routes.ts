@@ -59,7 +59,7 @@ export interface RouteMeta {
   related?: string[];
 }
 
-const TODAY = "2026-08-07";
+const TODAY = "2026-12-29";
 
 export const ROUTES: RouteMeta[] = [
   /* ---------------------------------------------------------------- *
@@ -67,10 +67,10 @@ export const ROUTES: RouteMeta[] = [
    * ---------------------------------------------------------------- */
   {
     path: "/",
-    title: "Suraj Tamang — Business Intelligence & Web Developer, Nepal",
+    title: "Suraj Tamang, Senior Data Analyst in Kathmandu, Nepal",
     description:
-      "MIS and business intelligence analyst in Kathmandu. Power BI dashboards, reporting automation, and fast websites for restaurants and small businesses in Nepal.",
-    h1: "Suraj Tamang — dashboards, MIS systems and websites built in Kathmandu",
+      "Senior data analyst at MV Dugar, Kathmandu. Dashboards, SQL data models and automated reporting for seven automotive brands, plus websites for Nepali businesses.",
+    h1: "Suraj Tamang",
     navLabel: "Home",
     group: "primary",
     intent: "navigational",
@@ -91,9 +91,9 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: "/about/",
-    title: "About Suraj Tamang — MIS & BI Analyst in Kathmandu, Nepal",
+    title: "About Suraj Tamang, Data Analyst in Kathmandu, Nepal",
     description:
-      "Who I am, how I work, and what I've shipped: BSc (Hons) Computing, Senior Data Analyst at MV Dugar, Power BI and Tableau reporting, and websites for Nepali small businesses.",
+      "Senior Data Analyst at MV Dugar with a First Class BSc (Hons) in Computer Science. Career, education, research and the way I run a project.",
     h1: "About Suraj Tamang",
     navLabel: "About",
     group: "primary",
@@ -200,10 +200,10 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: "/work/",
-    title: "Work & Case Studies — Dashboards, ERP and Restaurant Websites",
+    title: "Work: Sales Platform, Automated Reports, PawSewa | Suraj Tamang",
     description:
-      "Selected projects: a sales intelligence platform for MAW Vriddhi, automated executive reporting, Power BI dashboards, and five website concept builds.",
-    h1: "Work and case studies",
+      "A sales intelligence platform for MAW Vriddhi, an automated 10 AM report, the PawSewa pet care platform, traffic prediction research and five website concepts.",
+    h1: "Work",
     navLabel: "Work",
     group: "primary",
     intent: "commercial",

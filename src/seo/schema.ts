@@ -60,6 +60,11 @@ export function personSchema(): JsonLd {
     alumniOf: [
       {
         "@type": "CollegeOrUniversity",
+        name: "University of Wolverhampton",
+        sameAs: "https://www.wlv.ac.uk/",
+      },
+      {
+        "@type": "CollegeOrUniversity",
         name: "Herald College Kathmandu",
         sameAs: "https://www.heraldcollege.edu.np/",
       },
@@ -69,14 +74,14 @@ export function personSchema(): JsonLd {
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "degree",
-        name: "BSc (Hons) Computing",
+        name: "BSc (Hons) Computer Science, First Class Honours",
         educationalLevel: "Bachelor's Degree",
-        recognizedBy: { "@type": "CollegeOrUniversity", name: "Herald College Kathmandu" },
+        recognizedBy: { "@type": "CollegeOrUniversity", name: "University of Wolverhampton" },
       },
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "certificate",
-        name: "Digital Marketing",
+        name: "Digital Marketing Certification",
         recognizedBy: { "@type": "EducationalOrganization", name: "Mindrisers Institute" },
       },
     ],
@@ -364,6 +369,8 @@ export interface CreativeWorkInput {
    * we never imply a commercial relationship that did not exist.
    */
   isClientWork: boolean;
+  /** Overrides the default genre, e.g. for university projects. */
+  genre?: string;
 }
 
 export function creativeWorkSchema(input: CreativeWorkInput): JsonLd {
@@ -386,7 +393,7 @@ export function creativeWorkSchema(input: CreativeWorkInput): JsonLd {
      * commissioned work. `sponsor`/`funder` are deliberately absent.
      */
     creativeWorkStatus: "Published",
-    genre: input.isClientWork ? "Client project" : "Concept build",
+    genre: input.genre ? input.genre : input.isClientWork ? "Client project" : "Concept build",
   };
 }
 

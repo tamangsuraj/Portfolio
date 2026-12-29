@@ -1,25 +1,14 @@
 /**
- * Vendors the site's webfonts into public/fonts/ and writes a single local
- * stylesheet.
+ * Vendors the site's webfont into public/fonts/ and writes a local stylesheet.
  *
- * Why: index.html previously pulled two external stylesheets (Fontshare and
- * Google Fonts). Each one is render-blocking and costs a DNS lookup, a TLS
- * handshake and a round trip *before* the font files themselves are even
- * requested — then the browser makes a second hop to a different CDN host for
- * the woff2s. On a Nepali mobile connection that is comfortably a second of
- * dead time against Largest Contentful Paint, and it happens on every page.
+ *   Anek Latin  variable, width 75-125 x weight 100-800 (Ek Type, SIL OFL 1.1).
+ *               One family does everything: expanded and heavy for headlines,
+ *               normal width for reading.
  *
- * Self-hosting collapses all of it to same-origin requests that the CDN already
- * has warm, and lets us preload the two fonts used above the fold.
- *
- * Run once (or whenever the font selection changes):  node scripts/fetch-fonts.mjs
- *
- * Licensing: Clash Display and Satoshi are distributed by Fontshare (ITF) free
- * for personal and commercial use including self-hosting; JetBrains Mono is
- * SIL Open Font License 1.1. Both permit redistribution with the site.
+ * Run when the selection changes:  node scripts/fetch-fonts.mjs
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const OUT_DIR = join(process.cwd(), "public", "fonts");
@@ -27,97 +16,57 @@ const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 const SOURCES = [
-  {
-    name: "Fontshare (Clash Display + Satoshi)",
-    url: "https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap",
-  },
-  {
-    name: "Google Fonts (JetBrains Mono)",
-    url: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap",
-  },
+  "https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap",
 ];
 
-/** Turn a remote font URL into a stable, readable local filename. */
-function localName(family, weight, remoteUrl) {
-  const slug = family.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const ext = remoteUrl.split("?")[0].split(".").pop();
-  return `${slug}-${weight}.${ext}`;
-}
-
-async function fetchText(url) {
-  const res = await fetch(url, { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.text();
-}
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 async function main() {
   await mkdir(OUT_DIR, { recursive: true });
+  for (const f of await readdir(OUT_DIR)) await rm(join(OUT_DIR, f));
 
   const blocks = [];
-  let downloaded = 0;
-
-  for (const source of SOURCES) {
-    const css = await fetchText(source.url);
-
-    // Split on @font-face so family/weight/src stay associated.
-    const faces = css.split("@font-face").slice(1);
-
-    for (const face of faces) {
+  for (const url of SOURCES) {
+    const css = await (await fetch(url, { headers: { "User-Agent": UA } })).text();
+    for (const face of css.split("@font-face").slice(1)) {
       const family = face.match(/font-family:\s*['"]([^'"]+)['"]/)?.[1];
-      const weight = face.match(/font-weight:\s*(\d+)/)?.[1] ?? "400";
       const style = face.match(/font-style:\s*(\w+)/)?.[1] ?? "normal";
-      const unicodeRange = face.match(/unicode-range:\s*([^;]+);/)?.[1]?.trim();
+      const weight = face.match(/font-weight:\s*([\d ]+);/)?.[1].trim();
+      const stretch = face.match(/font-stretch:\s*([^;]+);/)?.[1].trim();
+      const range = face.match(/unicode-range:\s*([^;]+);/)?.[1].trim();
+      const src = face.match(/url\(([^)]+\.woff2)\)/)?.[1];
+      // English-only site: keep the base latin subset (and nothing else).
+      if (!family || !src || !range?.includes("U+0000-00FF")) continue;
 
-      // Prefer woff2 — smallest, and universally supported by anything that
-      // matters in 2026. We deliberately drop the woff/ttf fallbacks.
-      const woff2 = face.match(/url\(['"]?((?:https?:)?\/\/[^'")]+\.woff2)['"]?\)/)?.[1];
-      if (!family || !woff2) continue;
-
-      const absolute = woff2.startsWith("//") ? `https:${woff2}` : woff2;
-
-      // Google Fonts serves one @font-face per unicode subset — latin,
-      // latin-ext, greek, cyrillic, vietnamese — all at the same weight. Keep
-      // only the base latin subset, identified by its U+0000-00FF range. The
-      // site is English-only, so the other subsets are pure download weight,
-      // and keeping them all would collide on filename anyway.
-      if (unicodeRange && !unicodeRange.includes("U+0000-00FF")) continue;
-
-      const filename = localName(family, weight, absolute);
-      const res = await fetch(absolute, { headers: { "User-Agent": UA } });
-      if (!res.ok) {
-        console.warn(`  ! skipped ${family} ${weight}: ${res.status}`);
-        continue;
-      }
-      await writeFile(join(OUT_DIR, filename), Buffer.from(await res.arrayBuffer()));
-      downloaded++;
+      const file = `${slug(family)}${style === "italic" ? "-italic" : ""}.woff2`;
+      const buf = Buffer.from(await (await fetch(src)).arrayBuffer());
+      await writeFile(join(OUT_DIR, file), buf);
+      console.log(`  ${file}  ${(buf.length / 1024).toFixed(1)} kB`);
 
       blocks.push(
         [
           "@font-face {",
           `  font-family: '${family}';`,
-          `  src: url('/fonts/${filename}') format('woff2');`,
+          `  src: url('/fonts/${file}') format('woff2');`,
           `  font-weight: ${weight};`,
           `  font-style: ${style};`,
-          // swap: show fallback text immediately rather than blocking render.
-          // This is what keeps the headline paintable before the font arrives.
+          stretch ? `  font-stretch: ${stretch};` : null,
           "  font-display: swap;",
-          unicodeRange ? `  unicode-range: ${unicodeRange};` : null,
+          `  unicode-range: ${range};`,
           "}",
         ]
           .filter(Boolean)
           .join("\n"),
       );
     }
-    console.log(`✓ ${source.name}`);
   }
-
-  const header = `/* Generated by scripts/fetch-fonts.mjs — do not edit by hand. */\n\n`;
-  await writeFile(join(OUT_DIR, "fonts.css"), header + blocks.join("\n\n") + "\n");
-
-  console.log(`\n${downloaded} font files written to public/fonts/`);
+  await writeFile(
+    join(OUT_DIR, "fonts.css"),
+    "/* Generated by scripts/fetch-fonts.mjs — do not edit by hand. */\n\n" + blocks.join("\n\n") + "\n",
+  );
 }
 
-main().catch((err) => {
-  console.error(err);
+main().catch((e) => {
+  console.error(e);
   process.exit(1);
 });

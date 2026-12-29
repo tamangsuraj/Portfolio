@@ -2,9 +2,7 @@ import { CtaBand } from "../components/CtaBand";
 import { Faq } from "../components/Faq";
 import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
-import { Reveal } from "../components/Reveal";
 import { ServiceCards } from "../components/ServiceCards";
-import { SectionHeading } from "../components/SectionHeading";
 import { dataCaseStudies, dataServices } from "../data/content";
 import { CaseStudyGrid } from "../sections/CaseStudyGrid";
 import { Seo } from "../seo/Seo";
@@ -77,21 +75,21 @@ export function Component() {
 
       <PageHeader
         path={PATH}
-        eyebrow="pillar one"
+        field="field-marigold"
+        rider="tractor"
         h1={route.h1}
         lede="Reporting that answers the question before the meeting starts. Dashboards, MIS systems, business analysis and spreadsheet automation for companies in Kathmandu and across Nepal."
       />
 
-      <section className="relative py-16 md:py-24" aria-labelledby="data-problem-heading">
-        <div className="mx-auto max-w-3xl px-5 md:px-8">
-          <Reveal>
+      <section className="sect" aria-labelledby="data-problem-heading">
+        <div className="wrap sect-grid">
             <h2
               id="data-problem-heading"
-              className="font-display text-2xl font-semibold tracking-tight md:text-4xl"
+              className="t-2"
             >
               The problem is almost never a lack of data.
             </h2>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-dim md:text-lg">
+            <div className="prose-copy lede">
               <p>
                 Most businesses I meet are already sitting on plenty of it. Sales entries, stock
                 movements, ad spend, service records. What's missing is a version of it that someone
@@ -107,37 +105,19 @@ export function Component() {
                 defining it precisely, automating its delivery, and showing less. That's the work.
               </p>
             </div>
-          </Reveal>
         </div>
       </section>
 
-      <section className="relative py-12 md:py-20" aria-labelledby="data-services-heading">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="data-services-heading"
-            index="01"
-            channel="services"
-            title="What I build"
-          />
+      <section className="field-mist sect" aria-labelledby="data-services-heading">
+        <div className="wrap">
+          <h2 id="data-services-heading" className="t-2 mb-10">
+            What I build
+          </h2>
           <ServiceCards services={dataServices} pillarPath="data" />
         </div>
       </section>
 
-      <section
-        className="relative border-t border-line py-16 md:py-24"
-        aria-labelledby="data-work-heading"
-      >
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="data-work-heading"
-            index="02"
-            channel="proof"
-            title="Reporting currently in daily use."
-            lede="These are real systems from my roles at MV Dugar and Wimslab — not demonstrations."
-          />
-          <CaseStudyGrid studies={dataCaseStudies} />
-        </div>
-      </section>
+      <CaseStudyGrid studies={dataCaseStudies.filter((c) => c.clientWork)} />
 
       <Faq items={FAQS} heading="Questions about data work" />
       <RelatedLinks path={PATH} />

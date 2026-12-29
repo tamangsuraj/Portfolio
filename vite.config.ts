@@ -21,22 +21,19 @@ export default defineConfig(({ isSsrBuild }) => ({
         // manualChunks is a hard error.
         manualChunks: isSsrBuild
           ? undefined
-          : {
-              // three.js is ~815kb raw and is only ever needed by the hero
-              // scene on "/". Its own chunk means every other route ships
-              // without it, and ClusterScene is lazy()-imported so it stays
-              // out of the critical path even on the home page.
-              three: ["three", "@react-three/fiber"],
-              motion: ["framer-motion"],
-              router: ["react-router-dom"],
+          : (id) => {
+              if (!id.includes("node_modules")) return;
+              // three.js is only needed by the home page's scenes, which are
+              // imported on demand. Keep React
+              // itself OUT of this chunk: if it lands here, every page depends on
+              // three.js and the lazy import saves nothing.
+              if (/node_modules\/three\//.test(id))
+                return "three";
+              if (/node_modules\/(react-router|react-router-dom|@remix-run)\//.test(id)) return "router";
+              if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react";
             },
       },
     },
-  },
-
-  ssr: {
-    // three and r3f ship ESM that needs transforming for the SSG render pass.
-    noExternal: ["three", "@react-three/fiber", "framer-motion", "lenis"],
   },
 
   ssgOptions: {

@@ -1,15 +1,13 @@
 import { Link } from "react-router-dom";
 import { CtaBand } from "../components/CtaBand";
 import { Faq } from "../components/Faq";
-import { Reveal } from "../components/Reveal";
-import { SectionHeading } from "../components/SectionHeading";
-import { caseStudies, homeFaqs } from "../data/content";
-import { About } from "../sections/About";
+import { about, dataCaseStudies, homeFaqs, skills } from "../data/content";
 import { CaseStudyGrid } from "../sections/CaseStudyGrid";
-import { Experience } from "../sections/Experience";
-import { Hero } from "../sections/Hero";
-import { Pillars } from "../sections/Pillars";
-import { Skills } from "../sections/Skills";
+import { Concepts } from "../sections/Concepts";
+import { Fleet } from "../sections/Fleet";
+import { Journey } from "../sections/Journey";
+import { Leak } from "../sections/Leak";
+import { Portrait } from "../sections/Portrait";
 import { Seo } from "../seo/Seo";
 import {
   faqSchema,
@@ -21,11 +19,6 @@ import {
 } from "../seo/schema";
 
 const PATH = "/";
-
-/** Three most representative projects — the rest live on /work/. */
-const FEATURED = caseStudies.filter((c) =>
-  ["maw-vriddhi-sales-intelligence", "himalaya-ember", "azure-cove"].includes(c.id),
-);
 
 export function Component() {
   return (
@@ -46,44 +39,50 @@ export function Component() {
           localBusinessSchema(),
           webPageSchema({
             path: PATH,
-            title: "Suraj Tamang — Business Intelligence & Web Developer, Nepal",
+            title: "Suraj Tamang, Senior Data Analyst in Kathmandu, Nepal",
             description:
-              "MIS and business intelligence analyst in Kathmandu. Power BI dashboards, reporting automation, and websites for restaurants and small businesses across Nepal.",
+              "Senior data analyst at MV Dugar, Kathmandu. Dashboards, SQL data models and automated reporting for seven automotive brands, plus websites for Nepali businesses.",
           }),
           faqSchema(PATH, homeFaqs),
         ]}
       />
 
-      <Hero />
-      <Pillars />
-      <About />
+      <Journey />
+      <Fleet />
+      <Leak />
 
-      <section className="relative py-20 md:py-32" aria-labelledby="featured-work">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="featured-work"
-            index="03"
-            channel="selected work"
-            title="Built, shipped, in daily use."
-            lede="A sales platform leadership logs into every morning, and the design studies behind the website work. Each one says plainly whether it was a client engagement or a concept build."
-          />
-          <CaseStudyGrid studies={FEATURED} />
-          <Reveal delay={0.2}>
-            <div className="mt-10 flex justify-center">
-              <Link
-                to="/work/"
-                className="focus-ring glass inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-pulse/40"
-              >
-                See all work
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </Reveal>
+      <section aria-labelledby="work-heading">
+        <h2 id="work-heading" className="wrap t-2 pb-10 pt-[clamp(4.5rem,9vw,9rem)]">
+          Things I've built
+        </h2>
+        <CaseStudyGrid studies={dataCaseStudies} />
+      </section>
+
+      <Concepts />
+
+      <section className="field-green sect" aria-labelledby="me-heading">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20">
+          <Portrait />
+          <div>
+            <h2 id="me-heading" className="t-2 max-w-[16ch]">
+              From the phones to the dashboards.
+            </h2>
+            <p className="lede mt-6 max-w-[52ch]">{about.paragraphs[1]}</p>
+            <dl className="mt-8 space-y-3">
+              {skills.map((g) => (
+                <div key={g.group} className="grid gap-x-6 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                  <dt className="font-bold">{g.group}</dt>
+                  <dd>{g.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link to="/about/" className="link mt-8 inline-block text-lg font-bold">
+              More about me
+            </Link>
+          </div>
         </div>
       </section>
 
-      <Experience />
-      <Skills />
       <Faq items={homeFaqs} />
       <CtaBand />
     </>

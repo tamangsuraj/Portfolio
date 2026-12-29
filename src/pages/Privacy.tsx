@@ -1,12 +1,11 @@
 import { PageHeader } from "../components/PageHeader";
-import { Reveal } from "../components/Reveal";
 import { identity } from "../data/content";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
 import { webPageSchema } from "../seo/schema";
 
 const PATH = "/privacy/";
-const LAST_UPDATED = "7 August 2026";
+const LAST_UPDATED = "29 December 2026";
 
 export function Component() {
   const route = getRoute(PATH)!;
@@ -21,21 +20,20 @@ export function Component() {
             title: route.title,
             description: route.description,
             hasBreadcrumb: true,
-            dateModified: "2026-08-07",
+            dateModified: "2026-12-29",
           }),
         ]}
       />
 
-      <PageHeader path={PATH} eyebrow="legal" h1={route.h1} />
+      <PageHeader path={PATH} h1={route.h1} />
 
-      <section className="relative py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-5 md:px-8">
-          <Reveal>
-            <p className="font-mono text-xs text-faint">Last updated: {LAST_UPDATED}</p>
+      <section className="sect">
+        <div className="wrap-narrow">
+            <p className="margin">Last updated: {LAST_UPDATED}</p>
 
-            <div className="prose-invert mt-8 space-y-8 text-base leading-relaxed text-dim">
+            <div className="prose-copy mt-8 space-y-10">
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                <h2 className="t-3">
                   The short version
                 </h2>
                 <p className="mt-3">
@@ -46,7 +44,7 @@ export function Component() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                <h2 className="t-3">
                   What the contact form collects
                 </h2>
                 <p className="mt-3">
@@ -61,23 +59,24 @@ export function Component() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                <h2 className="t-3">
                   Cookies and analytics
                 </h2>
                 <p className="mt-3">
                   This site sets no cookies of its own and does not use Google Analytics or any
                   behavioural tracking. Aggregate, anonymous traffic counts may be visible to me
-                  through the hosting provider — page views and referrers, with no way to identify an
+                  through the hosting provider: page views and referrers, with no way to identify an
                   individual visitor.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                <h2 className="t-3">
                   Third parties
                 </h2>
                 <p className="mt-3">
-                  The site is hosted on Vercel, which processes standard server request data. Fonts
+                  The site is hosted on GitHub Pages and delivered through Cloudflare, which process
+                  standard server request data. Fonts
                   and other assets are served from this domain. Contact form delivery is handled by
                   FormSubmit. Each of these has its own privacy policy governing the data it
                   processes.
@@ -85,7 +84,7 @@ export function Component() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                <h2 className="t-3">
                   How long anything is kept
                 </h2>
                 <p className="mt-3">
@@ -96,7 +95,7 @@ export function Component() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">
+                <h2 className="t-3">
                   Your choices
                 </h2>
                 <p className="mt-3">
@@ -104,7 +103,7 @@ export function Component() {
                   delete it. Email{" "}
                   <a
                     href={`mailto:${identity.email}`}
-                    className="focus-ring rounded text-pulse underline underline-offset-4 hover:text-ink"
+                    className="link"
                   >
                     {identity.email}
                   </a>{" "}
@@ -113,20 +112,19 @@ export function Component() {
               </div>
 
               <div>
-                <h2 className="font-display text-xl font-semibold text-ink md:text-2xl">Contact</h2>
+                <h2 className="t-3">Contact</h2>
                 <p className="mt-3">
                   {identity.name} · {identity.location}
                   <br />
                   <a
                     href={`mailto:${identity.email}`}
-                    className="focus-ring rounded text-pulse underline underline-offset-4 hover:text-ink"
+                    className="link"
                   >
                     {identity.email}
                   </a>
                 </p>
               </div>
             </div>
-          </Reveal>
         </div>
       </section>
     </>

@@ -2,11 +2,9 @@ import { CtaBand } from "../components/CtaBand";
 import { Faq } from "../components/Faq";
 import { PageHeader } from "../components/PageHeader";
 import { RelatedLinks } from "../components/RelatedLinks";
-import { Reveal } from "../components/Reveal";
 import { ServiceCards } from "../components/ServiceCards";
-import { SectionHeading } from "../components/SectionHeading";
-import { webCaseStudies, webServices } from "../data/content";
-import { CaseStudyGrid } from "../sections/CaseStudyGrid";
+import { webServices } from "../data/content";
+import { Concepts } from "../sections/Concepts";
 import { Seo } from "../seo/Seo";
 import { getRoute } from "../seo/routes";
 import { collectionPageSchema, faqSchema, serviceSchema } from "../seo/schema";
@@ -83,35 +81,35 @@ export function Component() {
 
       <PageHeader
         path={PATH}
-        eyebrow="pillar two"
+        field="field-sky"
+        rider="hatch"
         h1={route.h1}
         lede="Websites for restaurants, cafes, hotels and small businesses in Nepal. Built to load fast on mobile data, to be updated by you rather than by me, and to be found by people searching nearby."
       />
 
-      <section className="relative py-16 md:py-24" aria-labelledby="web-problem-heading">
-        <div className="mx-auto max-w-3xl px-5 md:px-8">
-          <Reveal>
+      <section className="sect" aria-labelledby="web-problem-heading">
+        <div className="wrap sect-grid">
             <h2
               id="web-problem-heading"
-              className="font-display text-2xl font-semibold tracking-tight md:text-4xl"
+              className="t-2"
             >
               Three things break most business websites in Nepal.
             </h2>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-dim md:text-lg">
+            <div className="prose-copy lede">
               <p>
-                <strong className="text-ink">They're slow on a phone.</strong> Full-resolution
+                <strong>They're slow on a phone.</strong> Full-resolution
                 photographs straight from a camera, a heavy page builder, and a stack of scripts. On a
                 good office connection it feels fine. On mobile data outside your restaurant, the
                 person deciding where to eat has already closed the tab.
               </p>
               <p>
-                <strong className="text-ink">The menu is a picture.</strong> A photographed or PDF menu
+                <strong>The menu is a picture.</strong> A photographed or PDF menu
                 can't be read by Google, can't be read aloud by a screen reader, and can't be zoomed
                 comfortably on a small screen. It also means every price change is someone else's job,
                 so it stops being accurate.
               </p>
               <p>
-                <strong className="text-ink">Google doesn't know where you are.</strong> No Google
+                <strong>Google doesn't know where you are.</strong> No Google
                 Business Profile, or one with the wrong hours and a different phone number than the
                 site. Local search is the single largest source of walk-in customers, and this is the
                 cheapest thing on the list to fix.
@@ -121,37 +119,19 @@ export function Component() {
                 usually matters more than a redesign.
               </p>
             </div>
-          </Reveal>
         </div>
       </section>
 
-      <section className="relative py-12 md:py-20" aria-labelledby="web-services-heading">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="web-services-heading"
-            index="01"
-            channel="services"
-            title="What I build"
-          />
+      <section className="field-mist sect" aria-labelledby="web-services-heading">
+        <div className="wrap">
+          <h2 id="web-services-heading" className="t-2 mb-10">
+            What I build
+          </h2>
           <ServiceCards services={webServices} pillarPath="web" />
         </div>
       </section>
 
-      <section
-        className="relative border-t border-line py-16 md:py-24"
-        aria-labelledby="web-work-heading"
-      >
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading
-            id="web-work-heading"
-            index="02"
-            channel="concept builds"
-            title="The patterns, demonstrated."
-            lede="These are self-initiated design studies for fictional businesses, not client engagements — each is labelled as such. They exist so you can see how a menu, a booking flow or a room listing is actually structured before commissioning one."
-          />
-          <CaseStudyGrid studies={webCaseStudies} />
-        </div>
-      </section>
+      <Concepts detail />
 
       <Faq items={FAQS} heading="Questions about websites" />
       <RelatedLinks path={PATH} />

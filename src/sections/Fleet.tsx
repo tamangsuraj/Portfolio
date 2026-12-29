@@ -1,0 +1,135 @@
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { Still } from "../components/Still";
+import { useCapabilities } from "../hooks/useCapabilities";
+import type { MachineId } from "../three/machines";
+import type { Turntable } from "../three/turntable";
+
+const FLEET: { id: MachineId; brand: string; kind: string }[] = [
+  { id: "tractor", brand: "John Deere", kind: "Tractors" },
+  { id: "suv", brand: "Mahindra & Mahindra", kind: "SUVs and pickups" },
+  { id: "excavator", brand: "TATA Hitachi", kind: "Excavators" },
+  { id: "tipper", brand: "HYVA", kind: "Tippers" },
+  { id: "bike", brand: "Revolt EV", kind: "Electric motorcycles" },
+  { id: "tyre", brand: "BKT Tyres", kind: "Off-highway tyres" },
+];
+
+export function Fleet() {
+  const { webgl } = useCapabilities();
+  const [active, setActive] = useState<MachineId>("tractor");
+  const [ready, setReady] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const table = useRef<Turntable>();
+  const activeRef = useRef(active);
+  const lastX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const cv = canvas.current;
+    if (!webgl || !cv) return;
+    let dead = false;
+    let started = false;
+    let near = false;
+    const ro = new ResizeObserver(() => table.current?.resize(cv.clientWidth, cv.clientHeight));
+    const io = new IntersectionObserver(
+      async ([e]) => {
+        near = e.isIntersecting;
+        if (near && !started) {
+          started = true;
+          const { Turntable } = await import("../three/turntable");
+          if (dead) return;
+          let t: Turntable;
+          try {
+            t = new Turntable(cv, false);
+          } catch {
+            return; // no WebGL: the still stays
+          }
+          t.resize(cv.clientWidth, cv.clientHeight);
+          t.show(activeRef.current);
+          await t.warm();
+          if (dead) return t.dispose();
+          t.show(activeRef.current);
+          table.current = t;
+          setReady(true);
+        }
+        table.current?.run(near);
+      },
+      { rootMargin: "150px" },
+    );
+    ro.observe(cv);
+    io.observe(cv);
+    return () => {
+      dead = true;
+      ro.disconnect();
+      io.disconnect();
+      table.current?.dispose();
+      table.current = undefined;
+      setReady(false);
+    };
+  }, [webgl]);
+
+  const pick = (id: MachineId) => {
+    setActive(id);
+    activeRef.current = id;
+    table.current?.show(id);
+  };
+  const release = () => {
+    lastX.current = null;
+    table.current?.grab(false);
+  };
+  const move = (e: PointerEvent) => {
+    if (lastX.current === null) return;
+    table.current?.drag((e.clientX - lastX.current) * 0.009);
+    lastX.current = e.clientX;
+  };
+  const current = FLEET.find((f) => f.id === active)!;
+
+  return (
+    <section className="field-marigold sect" aria-labelledby="fleet-heading">
+      <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
+        <div>
+          <h2 id="fleet-heading" className="t-2 max-w-[11ch]">
+            Seven brands, one view.
+          </h2>
+          <p className="lede mt-5 max-w-[38ch]">
+            A tractor and a motorcycle don't sell the same way. I give them the same templates and definitions, so the
+            whole portfolio can be read side by side.
+          </p>
+          <div className="mt-8" role="group" aria-label="Choose a brand to see its machine">
+            {FLEET.map((f) => (
+              <button key={f.id} type="button" className="fleet-item" aria-pressed={active === f.id} onClick={() => pick(f.id)}>
+                <span className="fleet-name">{f.brand}</span>
+                <span className="text-right font-medium">{f.kind}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-4 font-medium">Kaifeng is the seventh.</p>
+        </div>
+        <div className="relative aspect-square w-full touch-pan-y select-none lg:aspect-[1/0.92]">
+          {!ready && (
+            <Still
+              name={active}
+              width={900}
+              height={760}
+              alt={`3D model for ${current.brand}: ${current.kind.toLowerCase()}`}
+              className="absolute inset-0 h-full w-full object-contain p-[8%]"
+            />
+          )}
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-label={`3D model for ${current.brand}: ${current.kind.toLowerCase()}. Drag to turn it.`}
+            className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
+            onPointerDown={(e) => {
+              lastX.current = e.clientX;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              table.current?.grab(true);
+            }}
+            onPointerMove={move}
+            onPointerUp={release}
+            onPointerCancel={release}
+          />
+          {ready && <p className="pointer-events-none absolute inset-x-0 bottom-0 text-center font-medium">Drag to turn it</p>}
+        </div>
+      </div>
+    </section>
+  );
+}

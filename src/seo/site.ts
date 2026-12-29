@@ -21,10 +21,10 @@ export const PERSON = {
   familyName: "Tamang",
   /** Used as the Person @id across every page — one entity, many mentions. */
   id: `${SITE_URL}/#person`,
-  jobTitle: "MIS & Business Intelligence Analyst",
+  jobTitle: "Senior Data Analyst",
   /** Short, plain-language descriptor. Reused in Person schema and OG fallbacks. */
   description:
-    "MIS and business intelligence analyst in Kathmandu, Nepal. Builds sales dashboards, executive reporting automation, and websites for restaurants and small businesses.",
+    "Senior data analyst at MV Dugar in Kathmandu, Nepal. Builds sales dashboards, SQL data models and automated reporting, plus websites for restaurants and small businesses.",
   email: "tamangsuraj003@gmail.com",
   telephone: "+977-9761667516",
   // Points at a generated variant — the 1.27 MB source PNG is no longer deployed.

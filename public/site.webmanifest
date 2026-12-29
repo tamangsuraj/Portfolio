@@ -1,12 +1,12 @@
 {
-  "name": "Suraj Tamang — Business Intelligence & Web Developer, Nepal",
+  "name": "Suraj Tamang, Senior Data Analyst",
   "short_name": "Suraj Tamang",
-  "description": "MIS and business intelligence analyst in Kathmandu. Dashboards, reporting automation, and websites for businesses across Nepal.",
+  "description": "Senior data analyst in Kathmandu. Dashboards, automated reporting and websites.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#06080F",
-  "theme_color": "#06080F",
+  "background_color": "#a9cdeb",
+  "theme_color": "#a9cdeb",
   "lang": "en",
   "icons": [
     {
